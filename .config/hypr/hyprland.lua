@@ -44,6 +44,8 @@ end)
 
 hl.env("XCURSOR_SIZE", "20")
 hl.env("HYPRCURSOR_SIZE", "20")
+hl.env("GDK_SCALE", "1") -- GTK X11 apps render at 1x (sharp)
+hl.env("QT_AUTO_SCREEN_SCALE_FACTOR", "1") -- Qt X11 apps auto-scale from panel DPI
 
 -----------------------
 ----- PERMISSIONS -----
@@ -94,6 +96,9 @@ hl.config({
 	misc = {
 		force_default_wallpaper = -1, -- Set to 0 or 1 to disable the anime mascot wallpapers
 		disable_hyprland_logo = true, -- If true disables the random hyprland logo / anime girl background. :(
+	},
+	xwayland = {
+		force_zero_scaling = true, -- Don't up-scale XWayland buffers; keep X11 apps crisp (see ENV section)
 	},
 })
 
