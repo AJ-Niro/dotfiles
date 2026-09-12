@@ -1,0 +1,12 @@
+/* Tokyo Night (folke/tokyonight.nvim) palette for the hyprwhspr mic OSD */
+
+@define-color background-color #1a1b26f2;
+@define-color border-color #7aa2f7;
+@define-color bar-color-left #7aa2f7;
+@define-color bar-color-right #7dcfff;
+@define-color recording-dot #f7768e;
+@define-color text-color #c0caf5;
+@define-color paused-dot #e0af68;
+@define-color processing-dot #9ece6a;
+@define-color error-dot #db4b4b;
+@define-color success-dot #9ece6a;
