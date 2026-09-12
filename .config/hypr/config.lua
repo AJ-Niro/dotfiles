@@ -55,4 +55,11 @@ return {
 			toggle = "swaync-client -t -sw",
 		},
 	},
+
+	-- HYPRWHSPR (speech-to-text, push-to-talk)
+	hyprwhspr = {
+		start = 'echo "start" > "$XDG_RUNTIME_DIR/hyprwhspr/recording_control"',
+		stop = 'echo "stop" > "$XDG_RUNTIME_DIR/hyprwhspr/recording_control"',
+		cancel = 'echo "cancel" > "$XDG_RUNTIME_DIR/hyprwhspr/recording_control"',
+	},
 }

@@ -6,6 +6,7 @@ local apps = config.apps
 local workspaces = config.workspaces
 local layouts = config.layouts.order
 local system_controls = config.system_controls
+local hyprwhspr = config.hyprwhspr
 
 ----------------------
 ----- WORKSPACES -----
@@ -67,6 +68,17 @@ end
 for i = 1, 9 do
 	hl.bind(keys.main_mod .. " + " .. i, focus_window_by_index(i))
 end
+
+--------------------------
+----- SPEECH-TO-TEXT -----
+--------------------------
+
+-- hyprwhspr push-to-talk: hold to record, release to stop
+hl.bind(keys.main_mod .. " + I", hl.dsp.exec_cmd(hyprwhspr.start))
+hl.bind(keys.main_mod .. " + I", hl.dsp.exec_cmd(hyprwhspr.stop), { release = true })
+
+-- Cancel an in-progress recording without transcribing
+hl.bind(keys.main_mod .. " + ESCAPE", hl.dsp.exec_cmd(hyprwhspr.cancel))
 
 ------------------------
 ----- APPLICATIONS -----
