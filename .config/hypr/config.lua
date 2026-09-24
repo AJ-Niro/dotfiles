@@ -28,6 +28,7 @@ return {
 		notification_center = "swaync",
 		wallpaper = "hyprpaper",
 		clip_persist = "wl-clip-persist --clipboard both",
+		polkit_agent = "systemctl --user start hyprpolkitagent",
 	},
 
 	-- SYSTEM CONTROLS
