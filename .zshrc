@@ -8,10 +8,16 @@ fi
 
 source "${ZINIT_HOME}/zinit.zsh"
 
-# ZSH Plugins (autosuggestions and completions deferred until after prompt)
+# ZSH Plugins
+# zsh-completions must be on fpath before compinit; fzf-tab must load after
+# compinit but before plugins that wrap widgets (autosuggestions, highlighting)
+zinit light zsh-users/zsh-completions
+
+autoload -Uz compinit && compinit
+zinit cdreplay -q
+
 zinit light Aloxaf/fzf-tab
 zinit light zsh-users/zsh-autosuggestions
-zinit light zsh-users/zsh-completions
 zinit light zsh-users/zsh-syntax-highlighting
 
 # Setup history searching
@@ -27,8 +33,7 @@ setopt hist_save_no_dups
 setopt hist_ignore_dups
 setopt hist_find_no_dups
 
-# Completion styles (compinit itself is handled by fast-syntax-highlighting's atinit)
-zstyle ':completion:*' menu select
+# Completion styles
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 zstyle ':completion:*' group-name ''
 zstyle ':completion:*' verbose true
