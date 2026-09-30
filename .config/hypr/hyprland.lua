@@ -15,6 +15,14 @@ hl.monitor({
 	scale = "1.25",
 })
 
+-- XWayland apps can't do fractional scaling, so Hyprland upscales them and they look pixelated.
+-- Render them at native resolution instead; set the size inside each app (or via GDK_SCALE / QT_SCALE_FACTOR).
+hl.config({
+	xwayland = {
+		force_zero_scaling = true,
+	},
+})
+
 -------------------
 ---- AUTOSTART ----
 -------------------
