@@ -10,20 +10,20 @@ PACMAN_PKGS=(
 	# Login, network, bluetooth, power
 	ly
 	networkmanager network-manager-applet
-	bluez bluez-utils
+	bluez bluez-utils bluetui
 	power-profiles-daemon
 
 	# Hyprland desktop
-	hyprland hyprpaper hyprshot hyprlock hypridle
+	hyprland hyprpaper hyprlock hypridle
 	hyprpolkitagent
 	xdg-desktop-portal-hyprland xdg-desktop-portal-gtk xdg-user-dirs
 	qt5-wayland qt6-wayland
-	quickshell swaync rofi kitty satty
+	quickshell swaync rofi kitty flameshot grim
 	wl-clipboard wl-clip-persist
 
 	# Apps
 	nautilus gvfs gvfs-mtp file-roller
-	firefox pavucontrol
+	firefox pavucontrol mpv
 
 	# Audio, brightness, media keys
 	pipewire pipewire-pulse pipewire-alsa pipewire-jack wireplumber
@@ -85,6 +85,10 @@ sudo systemctl disable getty@tty2.service # ly takes over tty2
 sudo systemctl enable ly@tty2.service NetworkManager.service bluetooth.service power-profiles-daemon.service
 xdg-user-dirs-update
 
-# 5. Symlink the dotfiles into $HOME
+# 5. Dark theme (GTK4/libadwaita, Firefox and websites follow color-scheme; GTK3 needs gtk-theme)
+gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'
+
+# 6. Symlink the dotfiles into $HOME
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 stow --dir="$DOTFILES_DIR" --target="$HOME" --restow .
