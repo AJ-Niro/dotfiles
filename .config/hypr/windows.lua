@@ -50,3 +50,14 @@ hl.window_rule({
 	move = "20 monitor_h-120",
 	float = true,
 })
+
+-- Flameshot: overlay must cover the screen without animation or tiling
+hl.window_rule({
+	name = "flameshot-overlay",
+	match = { class = "flameshot" },
+
+	float = true,
+	move = "0 0",
+	pin = true,
+	no_anim = true,
+})
