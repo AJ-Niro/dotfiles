@@ -64,6 +64,7 @@ AUR_PKGS=(
 	kanata
 	hyprwhspr
 	oh-my-posh-bin
+	localsend-bin
 )
 
 # 1. Official packages
