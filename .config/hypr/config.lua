@@ -34,7 +34,7 @@ return {
 	-- SYSTEM CONTROLS
 	system_controls = {
 		shutdown = "command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'",
-		screenshot = "flameshot gui --path ~/Pictures/Screenshots",
+		screenshot = "flameshot gui",
 		audio = {
 			raise_volume = "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
 			lower_volume = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
