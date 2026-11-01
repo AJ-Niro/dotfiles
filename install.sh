@@ -92,4 +92,7 @@ gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'
 
 # 6. Symlink the dotfiles into $HOME
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# systemd ignores symlinked drop-in directories, so create them first and let
+# stow link only the files inside
+mkdir -p "$HOME/.config/systemd/user/xdg-desktop-portal-gtk.service.d"
 stow --dir="$DOTFILES_DIR" --target="$HOME" --restow .
