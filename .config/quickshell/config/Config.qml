@@ -98,6 +98,18 @@ QtObject {
     readonly property int iconSpacing: Theme.scaled(5)
   }
 
+  // swaync status; left click panel, right click DND, middle click clear all
+  readonly property QtObject notifications: QtObject {
+    readonly property string icon: "󰂚"       // no notifications
+    readonly property string unreadIcon: "󰂞" // pending notifications
+    readonly property string dndIcon: "󰂛"    // do not disturb
+    readonly property bool showCount: true    // number next to the icon when > 0
+    readonly property string togglePanelCommand: "swaync-client -t -sw"
+    readonly property string toggleDndCommand: "swaync-client -d -sw"
+    readonly property string clearAllCommand: "swaync-client -C -sw"
+    readonly property int spacingAmount: Theme.scaled(5)
+  }
+
   // BrightnessOSD + VolumeOSD
   readonly property QtObject osd: QtObject {
     readonly property int hideDelay: 1500

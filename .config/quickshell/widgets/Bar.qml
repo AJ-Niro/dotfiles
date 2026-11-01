@@ -53,6 +53,7 @@ PanelWindow {
 
           Battery {}
           DateTime {}
+          Notifications {}
       }
   }
 }
