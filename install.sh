@@ -23,7 +23,7 @@ PACMAN_PKGS=(
 
 	# Apps
 	nautilus gvfs gvfs-mtp file-roller
-	firefox pavucontrol mpv
+	firefox pavucontrol wiremix mpv
 
 	# Audio, brightness, media keys
 	pipewire pipewire-pulse pipewire-alsa pipewire-jack wireplumber
