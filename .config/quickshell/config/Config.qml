@@ -78,6 +78,19 @@ QtObject {
     readonly property int spacingAmount: Theme.scaled(5)
   }
 
+  // Default Pipewire source; left click toggles mute (same state as XF86AudioMicMute),
+  // right click opens the mixer
+  readonly property QtObject microphone: QtObject {
+    readonly property string internalIcon: "󰍬"
+    readonly property string internalMutedIcon: "󰍭"
+    readonly property string externalIcon: "󰋎"      // headset
+    readonly property string externalMutedIcon: "󰋐" // headset off
+    // Sources on these buses always count as external; on other buses (pci) the
+    // active port decides (anything but the internal mic, e.g. a jack, is external)
+    readonly property var externalBuses: ["usb", "bluetooth"]
+    readonly property string rightClickCommand: "kitty -e wiremix --tab input"
+  }
+
   readonly property QtObject battery: QtObject {
     readonly property int spacingAmount: Theme.scaled(5)
     readonly property int lowThreshold: 30
