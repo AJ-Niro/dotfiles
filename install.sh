@@ -65,6 +65,7 @@ AUR_PKGS=(
 	hyprwhspr
 	oh-my-posh-bin
 	localsend-bin
+	wlctl-bin
 )
 
 # 1. Official packages
