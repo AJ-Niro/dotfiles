@@ -29,6 +29,7 @@ PanelWindow {
           spacing: sectionsSpacing
 
           CpuTemp {}
+          Wifi {}
           WorkspaceWindows {}
       }
 

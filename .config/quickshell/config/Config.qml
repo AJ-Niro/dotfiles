@@ -15,7 +15,7 @@ QtObject {
     readonly property int sectionsSpacing: Theme.scaled(12)
   }
 
-  // Shared by the SystemTray and WorkspaceWindows hover tooltips
+  // Shared by the SystemTray, WorkspaceWindows and Wifi hover tooltips
   readonly property QtObject tooltip: QtObject {
     readonly property int paddingH: Theme.scaled(8)   // per side
     readonly property int paddingV: Theme.scaled(6)   // per side
@@ -59,6 +59,22 @@ QtObject {
     readonly property int criticalThreshold: 85 // °C
     readonly property string icon: "󰔏"
     readonly property string clickCommand: "kitty -e btop"
+    readonly property int spacingAmount: Theme.scaled(5)
+  }
+
+  readonly property QtObject wifi: QtObject {
+    readonly property bool showName: true // SSID / status text next to the icon
+    // The label always takes this text's width so the widget never changes size;
+    // longer SSIDs end in "…" and show the full name in a tooltip on hover
+    readonly property string labelWidthText: "Disconnected"
+    readonly property var signalIcons: ["󰤟", "󰤢", "󰤥", "󰤨"] // weakest -> strongest
+    readonly property string wiredIcon: "󰈀"
+    readonly property string wiredText: "Ethernet"
+    readonly property string disconnectedIcon: "󰤮"
+    readonly property string disconnectedText: "Disconnected"
+    readonly property string offIcon: "󰤭"
+    readonly property string offText: "Off"
+    readonly property string clickCommand: "kitty -e wlctl"
     readonly property int spacingAmount: Theme.scaled(5)
   }
 
