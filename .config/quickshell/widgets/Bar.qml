@@ -13,8 +13,8 @@ PanelWindow {
   anchors.left: true
   anchors.right: true
 
-  property int horizontalPadding: 12
-  property int sectionsSpacing: 12
+  property int horizontalPadding: Config.bar.horizontalPadding
+  property int sectionsSpacing: Config.bar.sectionsSpacing
 
   Item {
       anchors.fill: parent
@@ -47,9 +47,7 @@ PanelWindow {
           anchors.verticalCenter: parent.verticalCenter
           spacing: sectionsSpacing
 
-          SystemTray {
-            blacklist: ["network"]
-          }
+          SystemTray {}
 
           Battery {}
           DateTime {}

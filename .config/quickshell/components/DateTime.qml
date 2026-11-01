@@ -12,23 +12,21 @@ RowLayout {
     property int fontSize: themeOverrides.fontSize ?? Theme.font.size
     property int fontWeight: themeOverrides.fontWeight ?? Theme.font.weight
 
-    property string timeFormat: "hh:mm"
-    property string dateFormat: "ddd, MMM d"
-    property bool showDate: true
-    property bool showIcons: true
+    property string timeFormat: Config.dateTime.timeFormat
+    property string dateFormat: Config.dateTime.dateFormat
+    property bool showDate: Config.dateTime.showDate
+    property bool showIcons: Config.dateTime.showIcons
 
-    property string calendarIcon: "󰃭"
-    property string clockIcon: "/"
+    property string calendarIcon: Config.dateTime.calendarIcon
+    property string clockIcon: Config.dateTime.clockIcon
 
     property color textColor: themeOverrides.textColor ?? Theme.foreground
     property color iconColor: themeOverrides.iconColor ?? Theme.foreground
 
-    property int groupSpacing: 3
-    property int iconSpacing: 5
+    property int groupSpacing: Config.dateTime.groupSpacing
+    property int iconSpacing: Config.dateTime.iconSpacing
 
-    // SystemClock.Minutes is the default since seconds aren't shown by default.
-    // Switch to SystemClock.Seconds if you set timeFormat to include "ss".
-    property int precision: SystemClock.Minutes
+    property int precision: Config.dateTime.precision
 
     spacing: root.groupSpacing
 

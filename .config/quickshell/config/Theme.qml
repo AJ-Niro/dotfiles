@@ -2,6 +2,8 @@ pragma Singleton
 import QtQuick
 
 QtObject {
+  id: theme
+
   // --------------------
   // ---- TYPOGRAPHY ----
   // --------------------
@@ -10,6 +12,11 @@ QtObject {
     readonly property int size: 14
     readonly property int weight: Font.Normal // Font.Bold, Font.DemiBold, ...
   }
+
+  // Sizes marked "scaled" were designed at this font size and grow/shrink with
+  // font.size: Math.round(designValue * fontScale).
+  readonly property int designFontSize: 14
+  readonly property real fontScale: font.size / designFontSize
 
   readonly property QtObject icon: QtObject {
     readonly property int size: 16
@@ -24,8 +31,8 @@ QtObject {
   // the component's default from this Theme.
   readonly property var overrides: ({
     osd: { iconSize: 20 },              // BrightnessOSD + VolumeOSD
-    workspaceWindows: { iconSize: 20 }, // app icons in the bar
-    workspaces: { iconSize: 30 },       // separator glyph between workspace groups
+    workspaceWindows: { iconSize: Math.round(20 * theme.fontScale) }, // app icons in the bar (scaled)
+    workspaces: { iconSize: Math.round(30 * theme.fontScale) },       // separator glyph (scaled)
   })
 
   // ---------------------------

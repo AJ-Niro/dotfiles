@@ -16,12 +16,21 @@ RowLayout {
     property int fontWeight: themeOverrides.fontWeight ?? Theme.font.weight
     property int iconSize: themeOverrides.iconSize ?? Theme.icon.size
 
-    property int itemSpacing: 12
-    property int maxTitleLength: 40
+    property int itemSpacing: Config.workspaceWindows.itemSpacing
+    property int maxTitleLength: Config.workspaceWindows.maxTitleLength
+    property int itemExtraHeight: Config.workspaceWindows.itemExtraHeight
+    property int tooltipPaddingH: Config.tooltip.paddingH
+    property int tooltipPaddingV: Config.tooltip.paddingV
+    property int tooltipBorderWidth: Config.tooltip.borderWidth
+    property int tooltipRadius: Config.tooltip.radius
+    property int tooltipOffset: Config.tooltip.offset
 
     property color focusedUnderlineColor: themeOverrides.focusedUnderlineColor ?? Theme.blue
-    property int focusedUnderlineHeight: 2
-    property int focusedUnderlineOverhang: 2
+    property int focusedUnderlineHeight: Config.workspaceWindows.focusedUnderlineHeight
+    property int focusedUnderlineOverhang: Config.workspaceWindows.focusedUnderlineOverhang
+    property real focusedUnderlineGap: Config.workspaceWindows.focusedUnderlineGap
+    property string emptyText: Config.workspaceWindows.emptyText
+    property real emptyTextOpacity: Config.workspaceWindows.emptyTextOpacity
 
     property color tooltipBackground: themeOverrides.tooltipBackground ?? Theme.background
     property color tooltipTextColor: themeOverrides.tooltipTextColor ?? Theme.foreground
@@ -99,7 +108,7 @@ RowLayout {
             property bool hovered: false
 
             implicitWidth: root.iconSize
-            implicitHeight: root.iconSize + root.focusedUnderlineHeight + 4
+            implicitHeight: root.iconSize + root.focusedUnderlineHeight + root.itemExtraHeight
             Layout.alignment: Qt.AlignVCenter
 
             IconImage {
@@ -120,7 +129,7 @@ RowLayout {
 
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.top: icon.bottom
-                anchors.topMargin: 1.5
+                anchors.topMargin: root.focusedUnderlineGap
             }
 
             MouseArea {
@@ -156,18 +165,18 @@ RowLayout {
             ? hoveredItem.mapToItem(hoveredItem.QsWindow.window.contentItem, 0, 0).x
             : 0
         anchor.rect.y: hoveredItem
-            ? hoveredItem.mapToItem(hoveredItem.QsWindow.window.contentItem, 0, hoveredItem.height + 6).y
+            ? hoveredItem.mapToItem(hoveredItem.QsWindow.window.contentItem, 0, hoveredItem.height + root.tooltipOffset).y
             : 0
 
-        implicitWidth: tooltipText.implicitWidth + 16
-        implicitHeight: tooltipText.implicitHeight + 12
+        implicitWidth: tooltipText.implicitWidth + root.tooltipPaddingH * 2
+        implicitHeight: tooltipText.implicitHeight + root.tooltipPaddingV * 2
 
         Rectangle {
             anchors.fill: parent
             color: root.tooltipBackground
             border.color: root.tooltipBorderColor
-            border.width: 1
-            radius: 4
+            border.width: root.tooltipBorderWidth
+            radius: root.tooltipRadius
 
             Text {
                 id: tooltipText
@@ -183,9 +192,9 @@ RowLayout {
 
     Text {
         visible: root.windows.length === 0
-        text: "No windows"
+        text: root.emptyText
         color: root.tooltipTextColor
-        opacity: 0.5
+        opacity: root.emptyTextOpacity
         font.family: root.fontFamily
         font.pixelSize: root.fontSize
         font.weight: root.fontWeight

@@ -14,14 +14,19 @@ RowLayout {
     property int fontWeight: themeOverrides.fontWeight ?? Theme.font.weight
     property int iconSize: themeOverrides.iconSize ?? Theme.icon.size
 
-    property int itemSpacing: 10
+    property int itemSpacing: Config.systemTray.itemSpacing
+    property int tooltipPaddingH: Config.tooltip.paddingH
+    property int tooltipPaddingV: Config.tooltip.paddingV
+    property int tooltipBorderWidth: Config.tooltip.borderWidth
+    property int tooltipRadius: Config.tooltip.radius
+    property int tooltipOffset: Config.tooltip.offset
 
     property color tooltipBackground: themeOverrides.tooltipBackground ?? Theme.background
     property color tooltipTextColor: themeOverrides.tooltipTextColor ?? Theme.foreground
     property color tooltipBorderColor: themeOverrides.tooltipBorderColor ?? Theme.foreground
 
     // Match against each item's id/title — case-insensitive substring match
-    property var blacklist: ["network", "wifi", "nm-applet"]
+    property var blacklist: Config.systemTray.blacklist
 
     spacing: root.itemSpacing
 
@@ -78,18 +83,18 @@ RowLayout {
             ? hoveredItem.mapToItem(hoveredItem.QsWindow.window.contentItem, 0, 0).x
             : 0
         anchor.rect.y: hoveredItem
-            ? hoveredItem.mapToItem(hoveredItem.QsWindow.window.contentItem, 0, hoveredItem.height + 6).y
+            ? hoveredItem.mapToItem(hoveredItem.QsWindow.window.contentItem, 0, hoveredItem.height + root.tooltipOffset).y
             : 0
 
-        implicitWidth: tooltipText.implicitWidth + 16
-        implicitHeight: tooltipText.implicitHeight + 12
+        implicitWidth: tooltipText.implicitWidth + root.tooltipPaddingH * 2
+        implicitHeight: tooltipText.implicitHeight + root.tooltipPaddingV * 2
 
         Rectangle {
             anchors.fill: parent
             color: root.tooltipBackground
             border.color: root.tooltipBorderColor
-            border.width: 1
-            radius: 4
+            border.width: root.tooltipBorderWidth
+            radius: root.tooltipRadius
 
             Text {
                 id: tooltipText

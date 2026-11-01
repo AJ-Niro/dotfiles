@@ -16,9 +16,9 @@ PopupWindow {
 
     // --- Public API ---
     property int value: 0
-    property int hideDelay: 1500
-    property int barWidth: 160
-    property int barHeight: 8
+    property int hideDelay: Config.osd.hideDelay
+    property int barWidth: Config.osd.barWidth
+    property int barHeight: Config.osd.barHeight
     property string icon: ""
 
     property color background: themeOverrides.background ?? Theme.background
@@ -27,9 +27,12 @@ PopupWindow {
     property color fillColor: themeOverrides.fillColor ?? Theme.blue
     property color textColor: themeOverrides.textColor ?? Theme.foreground
 
-    property int paddingH: 16
-    property int paddingV: 12
-    property int bottomMargin: 40
+    property int paddingH: Config.osd.paddingH
+    property int paddingV: Config.osd.paddingV
+    property int bottomMargin: Config.osd.bottomMargin
+    property int contentSpacing: Config.osd.contentSpacing
+    property int borderWidth: Config.osd.borderWidth
+    property int animationDuration: Config.osd.animationDuration
 
     visible: false
     color: "transparent"
@@ -60,12 +63,12 @@ PopupWindow {
         anchors.fill: parent
         color: root.background
         border.color: root.borderColor
-        border.width: 1
+        border.width: root.borderWidth
 
         RowLayout {
             id: content
             anchors.centerIn: parent
-            spacing: 10
+            spacing: root.contentSpacing
 
             Text {
                 text: root.icon
@@ -91,7 +94,7 @@ PopupWindow {
                     color: root.fillColor
 
                     Behavior on width {
-                        NumberAnimation { duration: 120 }
+                        NumberAnimation { duration: root.animationDuration }
                     }
                 }
             }

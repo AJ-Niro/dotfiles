@@ -13,17 +13,17 @@ RowLayout {
     property int fontWeight: themeOverrides.fontWeight ?? Theme.font.weight
     property int iconSize: themeOverrides.iconSize ?? Theme.icon.size
 
-    property int spacingAmount: 5
+    property int spacingAmount: Config.battery.spacingAmount
 
     property color normalColor: themeOverrides.normalColor ?? Theme.foreground
     property color chargingColor: themeOverrides.chargingColor ?? Theme.green
     property color lowColor: themeOverrides.lowColor ?? Theme.red
     property color criticalColor: themeOverrides.criticalColor ?? Theme.red_dark
 
-    property int lowThreshold: 30
-    property int criticalThreshold: 20
+    property int lowThreshold: Config.battery.lowThreshold
+    property int criticalThreshold: Config.battery.criticalThreshold
 
-    property bool showPercentage: true
+    property bool showPercentage: Config.battery.showPercentage
 
     spacing: root.spacingAmount
 

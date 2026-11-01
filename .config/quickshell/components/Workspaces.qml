@@ -13,16 +13,16 @@ RowLayout {
     property int fontWeight: themeOverrides.fontWeight ?? Theme.font.weight
     property int iconSize: themeOverrides.iconSize ?? Theme.icon.size
 
-    property int workspaceCount: 8
-    property int itemSpacing: 5
+    property int workspaceCount: Config.workspaces.workspaceCount
+    property int itemSpacing: Config.workspaces.itemSpacing
 
-    property string separatorIcon: "󰧾"
+    property string separatorIcon: Config.workspaces.separatorIcon
 
-    property int ringSize: 20
-    property int ringBorderWidth: 2
+    property int ringSize: Config.workspaces.ringSize
+    property int ringBorderWidth: Config.workspaces.ringBorderWidth
 
-    property int activeDotSize: 12
-    property int hasWindowsDotSize: 6
+    property int activeDotSize: Config.workspaces.activeDotSize
+    property int hasWindowsDotSize: Config.workspaces.hasWindowsDotSize
 
     property color background: themeOverrides.background ?? "transparent"
     property color accentColor: themeOverrides.accentColor ?? Theme.foreground
