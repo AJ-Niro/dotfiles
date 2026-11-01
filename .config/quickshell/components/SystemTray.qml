@@ -2,18 +2,23 @@ import Quickshell
 import Quickshell.Services.SystemTray
 import QtQuick
 import QtQuick.Layouts
+import "../config"
 
 RowLayout {
     id: root
 
-    property int iconSize: 18
+    // --- Typography (defaults from Theme, per-component overrides in Theme.overrides.systemTray) ---
+    readonly property var themeOverrides: Theme.overrides.systemTray ?? ({})
+    property string fontFamily: themeOverrides.fontFamily ?? Theme.font.family
+    property int fontSize: themeOverrides.fontSize ?? Theme.font.size
+    property int fontWeight: themeOverrides.fontWeight ?? Theme.font.weight
+    property int iconSize: themeOverrides.iconSize ?? Theme.icon.size
+
     property int itemSpacing: 10
 
-    property color tooltipBackground: "#1a1b26"
-    property color tooltipTextColor: "#c0caf5"
-    property color tooltipBorderColor: "#c0caf5"
-    property string fontFamily: ""
-    property int tooltipFontSize: 12
+    property color tooltipBackground: themeOverrides.tooltipBackground ?? Theme.background
+    property color tooltipTextColor: themeOverrides.tooltipTextColor ?? Theme.foreground
+    property color tooltipBorderColor: themeOverrides.tooltipBorderColor ?? Theme.foreground
 
     // Match against each item's id/title — case-insensitive substring match
     property var blacklist: ["network", "wifi", "nm-applet"]
@@ -92,7 +97,8 @@ RowLayout {
                 text: tooltipWindow.titleText
                 color: root.tooltipTextColor
                 font.family: root.fontFamily
-                font.pixelSize: root.tooltipFontSize
+                font.pixelSize: root.fontSize
+                font.weight: root.fontWeight
             }
         }
     }

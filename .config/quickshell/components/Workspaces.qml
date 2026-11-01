@@ -1,16 +1,22 @@
 import Quickshell.Hyprland
 import QtQuick
 import QtQuick.Layouts
+import "../config"
 
 RowLayout {
     id: root
 
+    // --- Typography (defaults from Theme, per-component overrides in Theme.overrides.workspaces) ---
+    readonly property var themeOverrides: Theme.overrides.workspaces ?? ({})
+    property string fontFamily: themeOverrides.fontFamily ?? Theme.font.family
+    property int fontSize: themeOverrides.fontSize ?? Theme.font.size
+    property int fontWeight: themeOverrides.fontWeight ?? Theme.font.weight
+    property int iconSize: themeOverrides.iconSize ?? Theme.icon.size
+
     property int workspaceCount: 8
     property int itemSpacing: 5
 
-    property string fontFamily: ""
     property string separatorIcon: "󰧾"
-    property int separatorIconSize: 30
 
     property int ringSize: 20
     property int ringBorderWidth: 2
@@ -18,9 +24,9 @@ RowLayout {
     property int activeDotSize: 12
     property int hasWindowsDotSize: 6
 
-    property color background: "transparent"
-    property color accentColor: "#c0caf5"
-    property color notificationColor: "#9ece6a"
+    property color background: themeOverrides.background ?? "transparent"
+    property color accentColor: themeOverrides.accentColor ?? Theme.foreground
+    property color notificationColor: themeOverrides.notificationColor ?? Theme.green
 
     spacing: itemSpacing
 
@@ -77,7 +83,8 @@ RowLayout {
       text: root.separatorIcon
       color: root.accentColor 
       font.family: root.fontFamily
-      font.pixelSize: root.separatorIconSize
+      font.pixelSize: root.iconSize
+      font.weight: root.fontWeight
     }
 
     Repeater {

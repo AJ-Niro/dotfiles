@@ -1,19 +1,24 @@
 import Quickshell.Services.UPower
 import QtQuick
 import QtQuick.Layouts
+import "../config"
 
 RowLayout {
     id: root
 
-    property int iconSize: 18
-    property int fontSize: 14
-    property string fontFamily: ""
+    // --- Typography (defaults from Theme, per-component overrides in Theme.overrides.battery) ---
+    readonly property var themeOverrides: Theme.overrides.battery ?? ({})
+    property string fontFamily: themeOverrides.fontFamily ?? Theme.font.family
+    property int fontSize: themeOverrides.fontSize ?? Theme.font.size
+    property int fontWeight: themeOverrides.fontWeight ?? Theme.font.weight
+    property int iconSize: themeOverrides.iconSize ?? Theme.icon.size
+
     property int spacingAmount: 5
 
-    property color normalColor: "#c0caf5"
-    property color chargingColor: "#9ece6a"
-    property color lowColor: "#f7768e"
-    property color criticalColor: "#db4b4b"
+    property color normalColor: themeOverrides.normalColor ?? Theme.foreground
+    property color chargingColor: themeOverrides.chargingColor ?? Theme.green
+    property color lowColor: themeOverrides.lowColor ?? Theme.red
+    property color criticalColor: themeOverrides.criticalColor ?? Theme.red_dark
 
     property int lowThreshold: 30
     property int criticalThreshold: 20
@@ -55,6 +60,7 @@ RowLayout {
         color: root.batteryColor()
         font.family: root.fontFamily
         font.pixelSize: root.iconSize
+        font.weight: root.fontWeight
     }
 
     Text {
@@ -63,5 +69,6 @@ RowLayout {
         color: root.batteryColor()
         font.family: root.fontFamily
         font.pixelSize: root.fontSize
+        font.weight: root.fontWeight
     }
 }

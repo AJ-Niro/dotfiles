@@ -28,9 +28,7 @@ PanelWindow {
           anchors.verticalCenter: parent.verticalCenter
           spacing: sectionsSpacing
 
-          WorkspaceWindows {
-              fontFamily: Theme.fontFamily
-          }
+          WorkspaceWindows {}
       }
 
       // --- Center section ---
@@ -39,7 +37,7 @@ PanelWindow {
           anchors.centerIn: parent
           spacing: sectionsSpacing
 
-          Workspaces { fontFamily: Theme.fontFamily }
+          Workspaces {}
       }
 
       // --- Right section ---
@@ -50,18 +48,11 @@ PanelWindow {
           spacing: sectionsSpacing
 
           SystemTray {
-            fontFamily: Theme.fontFamily
-            iconSize: Theme.fontSize + 2
             blacklist: ["network"]
           }
 
-          Battery {
-              fontSize: Theme.fontSize
-              iconSize: Theme.fontSize + 2
-          }
-          DateTime {
-              fontFamily: Theme.fontFamily
-          }
+          Battery {}
+          DateTime {}
       }
   }
 }

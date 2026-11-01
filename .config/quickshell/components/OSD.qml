@@ -1,26 +1,31 @@
 import Quickshell
 import QtQuick
 import QtQuick.Layouts
+import "../config"
 
 PopupWindow {
     id: root
     required property var anchorWindow
+
+    // --- Typography (defaults from Theme, per-component overrides in Theme.overrides.osd) ---
+    readonly property var themeOverrides: Theme.overrides.osd ?? ({})
+    property string fontFamily: themeOverrides.fontFamily ?? Theme.font.family
+    property int fontSize: themeOverrides.fontSize ?? Theme.font.size
+    property int fontWeight: themeOverrides.fontWeight ?? Theme.font.weight
+    property int iconSize: themeOverrides.iconSize ?? Theme.icon.size
 
     // --- Public API ---
     property int value: 0
     property int hideDelay: 1500
     property int barWidth: 160
     property int barHeight: 8
-    property int iconSize: 20
-    property int fontSize: 14
-    property string fontFamily: ""
     property string icon: ""
 
-    property color background: "#1a1b26"
-    property color borderColor: "#c0caf5"
-    property color trackColor: "#414868"
-    property color fillColor: "#7aa2f7"
-    property color textColor: "#c0caf5"
+    property color background: themeOverrides.background ?? Theme.background
+    property color borderColor: themeOverrides.borderColor ?? Theme.foreground
+    property color trackColor: themeOverrides.trackColor ?? Theme.gray
+    property color fillColor: themeOverrides.fillColor ?? Theme.blue
+    property color textColor: themeOverrides.textColor ?? Theme.foreground
 
     property int paddingH: 16
     property int paddingV: 12
@@ -67,6 +72,7 @@ PopupWindow {
                 color: root.textColor
                 font.family: root.fontFamily
                 font.pixelSize: root.iconSize
+                font.weight: root.fontWeight
                 horizontalAlignment: Text.AlignHCenter
                 Layout.preferredWidth: root.iconSize
                 Layout.alignment: Qt.AlignVCenter
@@ -95,6 +101,7 @@ PopupWindow {
                 color: root.textColor
                 font.family: root.fontFamily
                 font.pixelSize: root.fontSize
+                font.weight: root.fontWeight
                 Layout.alignment: Qt.AlignVCenter
                 Layout.minimumWidth: metrics.advanceWidth
             }
@@ -105,6 +112,7 @@ PopupWindow {
         id: metrics
         font.family: root.fontFamily
         font.pixelSize: root.fontSize
+        font.weight: root.fontWeight
         text: "100%"
     }
 }

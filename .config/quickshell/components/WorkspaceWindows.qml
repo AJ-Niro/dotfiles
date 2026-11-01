@@ -4,23 +4,28 @@ import Quickshell.Hyprland
 import Quickshell.Widgets
 import QtQuick
 import QtQuick.Layouts
+import "../config"
 
 RowLayout {
     id: root
 
-    property int iconSize: 20
+    // --- Typography (defaults from Theme, per-component overrides in Theme.overrides.workspaceWindows) ---
+    readonly property var themeOverrides: Theme.overrides.workspaceWindows ?? ({})
+    property string fontFamily: themeOverrides.fontFamily ?? Theme.font.family
+    property int fontSize: themeOverrides.fontSize ?? Theme.font.size
+    property int fontWeight: themeOverrides.fontWeight ?? Theme.font.weight
+    property int iconSize: themeOverrides.iconSize ?? Theme.icon.size
+
     property int itemSpacing: 12
     property int maxTitleLength: 40
-    property string fontFamily: ""
-    property int tooltipFontSize: 12
 
-    property color focusedUnderlineColor: "#7aa2f7"
+    property color focusedUnderlineColor: themeOverrides.focusedUnderlineColor ?? Theme.blue
     property int focusedUnderlineHeight: 2
     property int focusedUnderlineOverhang: 2
 
-    property color tooltipBackground: "#1a1b26"
-    property color tooltipTextColor: "#c0caf5"
-    property color tooltipBorderColor: "#c0caf5"
+    property color tooltipBackground: themeOverrides.tooltipBackground ?? Theme.background
+    property color tooltipTextColor: themeOverrides.tooltipTextColor ?? Theme.foreground
+    property color tooltipBorderColor: themeOverrides.tooltipBorderColor ?? Theme.foreground
 
     spacing: root.itemSpacing
 
@@ -170,7 +175,8 @@ RowLayout {
                 text: tooltipWindow.titleText
                 color: root.tooltipTextColor
                 font.family: root.fontFamily
-                font.pixelSize: root.tooltipFontSize
+                font.pixelSize: root.fontSize
+                font.weight: root.fontWeight
             }
         }
     }
@@ -181,6 +187,7 @@ RowLayout {
         color: root.tooltipTextColor
         opacity: 0.5
         font.family: root.fontFamily
-        font.pixelSize: root.tooltipFontSize
+        font.pixelSize: root.fontSize
+        font.weight: root.fontWeight
     }
 }

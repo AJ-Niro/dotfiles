@@ -1,9 +1,16 @@
 import Quickshell
 import QtQuick
 import QtQuick.Layouts
+import "../config"
 
 RowLayout {
     id: root
+
+    // --- Typography (defaults from Theme, per-component overrides in Theme.overrides.dateTime) ---
+    readonly property var themeOverrides: Theme.overrides.dateTime ?? ({})
+    property string fontFamily: themeOverrides.fontFamily ?? Theme.font.family
+    property int fontSize: themeOverrides.fontSize ?? Theme.font.size
+    property int fontWeight: themeOverrides.fontWeight ?? Theme.font.weight
 
     property string timeFormat: "hh:mm"
     property string dateFormat: "ddd, MMM d"
@@ -13,10 +20,8 @@ RowLayout {
     property string calendarIcon: "󰃭"
     property string clockIcon: "/"
 
-    property int fontSize: 14
-    property string fontFamily: ""
-    property color textColor: "#c0caf5"
-    property color iconColor: "#c0caf5"
+    property color textColor: themeOverrides.textColor ?? Theme.foreground
+    property color iconColor: themeOverrides.iconColor ?? Theme.foreground
 
     property int groupSpacing: 3
     property int iconSpacing: 5
@@ -42,6 +47,7 @@ RowLayout {
             color: root.iconColor
             font.family: root.fontFamily
             font.pixelSize: root.fontSize
+            font.weight: root.fontWeight
             Layout.alignment: Qt.AlignVCenter
         }
 
@@ -50,6 +56,7 @@ RowLayout {
             color: root.textColor
             font.family: root.fontFamily
             font.pixelSize: root.fontSize
+            font.weight: root.fontWeight
             Layout.alignment: Qt.AlignVCenter
         }
     }
@@ -63,6 +70,7 @@ RowLayout {
             color: root.iconColor
             font.family: root.fontFamily
             font.pixelSize: root.fontSize
+            font.weight: root.fontWeight
             Layout.alignment: Qt.AlignVCenter
         }
 
@@ -71,6 +79,7 @@ RowLayout {
             color: root.textColor
             font.family: root.fontFamily
             font.pixelSize: root.fontSize
+            font.weight: root.fontWeight
             Layout.alignment: Qt.AlignVCenter
         }
     }
