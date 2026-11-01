@@ -5,19 +5,20 @@ import QtQuick
 // Layout and behavior per component. Keys match each component's property
 // names; components read them as defaults, so a single instance can still
 // override any value (e.g. `Battery { showPercentage: false }`).
-// Typography and colors live in Theme.qml. Values marked "scaled" follow
-// Theme.font.size (see Theme.fontScale).
+// Typography and colors live in Theme.qml. Sizes wrapped in Theme.scaled()
+// stay proportional to Theme.font.size; borders, hairlines and screen offsets
+// are fixed on purpose.
 QtObject {
   readonly property QtObject bar: QtObject {
-    readonly property int height: Math.round(34 * Theme.fontScale) // scaled
-    readonly property int horizontalPadding: 12
-    readonly property int sectionsSpacing: 12
+    readonly property int height: Theme.scaled(34)
+    readonly property int horizontalPadding: Theme.scaled(12)
+    readonly property int sectionsSpacing: Theme.scaled(12)
   }
 
   // Shared by the SystemTray and WorkspaceWindows hover tooltips
   readonly property QtObject tooltip: QtObject {
-    readonly property int paddingH: 8   // per side
-    readonly property int paddingV: 6   // per side
+    readonly property int paddingH: Theme.scaled(8)   // per side
+    readonly property int paddingV: Theme.scaled(6)   // per side
     readonly property int borderWidth: 1
     readonly property int radius: 4
     readonly property int offset: 6     // gap below the hovered item
@@ -25,17 +26,16 @@ QtObject {
 
   readonly property QtObject workspaces: QtObject {
     readonly property int workspaceCount: 8 // split in two groups around the separator
-    readonly property int itemSpacing: 5
+    readonly property int itemSpacing: Theme.scaled(5)
     readonly property string separatorIcon: "󰧾"
-    // scaled
-    readonly property int ringSize: Math.round(20 * Theme.fontScale)
-    readonly property int ringBorderWidth: Math.max(1, Math.round(2 * Theme.fontScale))
-    readonly property int activeDotSize: Math.round(12 * Theme.fontScale)
-    readonly property int hasWindowsDotSize: Math.round(6 * Theme.fontScale)
+    readonly property int ringSize: Theme.scaled(20)
+    readonly property int ringBorderWidth: Math.max(1, Theme.scaled(2))
+    readonly property int activeDotSize: Theme.scaled(12)
+    readonly property int hasWindowsDotSize: Theme.scaled(6)
   }
 
   readonly property QtObject workspaceWindows: QtObject {
-    readonly property int itemSpacing: 12
+    readonly property int itemSpacing: Theme.scaled(12)
     readonly property int maxTitleLength: 40
     readonly property int itemExtraHeight: 4 // room for the focused underline
     readonly property int focusedUnderlineHeight: 2
@@ -46,13 +46,13 @@ QtObject {
   }
 
   readonly property QtObject systemTray: QtObject {
-    readonly property int itemSpacing: 10
+    readonly property int itemSpacing: Theme.scaled(10)
     // Case-insensitive substring match against each item's id/title
     readonly property var blacklist: ["network"]
   }
 
   readonly property QtObject battery: QtObject {
-    readonly property int spacingAmount: 5
+    readonly property int spacingAmount: Theme.scaled(5)
     readonly property int lowThreshold: 30
     readonly property int criticalThreshold: 20
     readonly property bool showPercentage: true
@@ -67,18 +67,18 @@ QtObject {
     readonly property bool showIcons: true
     readonly property string calendarIcon: "󰃭"
     readonly property string clockIcon: "/"
-    readonly property int groupSpacing: 3
-    readonly property int iconSpacing: 5
+    readonly property int groupSpacing: Theme.scaled(3)
+    readonly property int iconSpacing: Theme.scaled(5)
   }
 
   // BrightnessOSD + VolumeOSD
   readonly property QtObject osd: QtObject {
     readonly property int hideDelay: 1500
-    readonly property int barWidth: 160
-    readonly property int barHeight: 8
-    readonly property int contentSpacing: 10
-    readonly property int paddingH: 16
-    readonly property int paddingV: 12
+    readonly property int barWidth: Theme.scaled(160)
+    readonly property int barHeight: Theme.scaled(8)
+    readonly property int contentSpacing: Theme.scaled(10)
+    readonly property int paddingH: Theme.scaled(16)
+    readonly property int paddingV: Theme.scaled(12)
     readonly property int bottomMargin: 40
     readonly property int borderWidth: 1
     readonly property int animationDuration: 120
