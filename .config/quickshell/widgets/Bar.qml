@@ -52,6 +52,7 @@ PanelWindow {
           SystemTray {}
 
           Microphone {}
+          Bluetooth {}
           Battery {}
           DateTime {}
           Notifications {}

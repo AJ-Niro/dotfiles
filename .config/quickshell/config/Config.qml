@@ -91,6 +91,14 @@ QtObject {
     readonly property string rightClickCommand: "kitty -e wiremix --tab input"
   }
 
+  // Default adapter state only (no device names); click opens bluetui
+  readonly property QtObject bluetooth: QtObject {
+    readonly property string onIcon: "󰂯"        // enabled, nothing connected
+    readonly property string connectedIcon: "󰂱" // at least one device connected
+    readonly property string offIcon: "󰂲"       // disabled, blocked (rfkill) or no adapter
+    readonly property string clickCommand: "kitty -e bluetui"
+  }
+
   readonly property QtObject battery: QtObject {
     readonly property int spacingAmount: Theme.scaled(5)
     readonly property int lowThreshold: 30
