@@ -55,6 +55,7 @@ hl.env("XCURSOR_SIZE", "20")
 hl.env("HYPRCURSOR_SIZE", "20")
 hl.env("GDK_SCALE", "1") -- GTK X11 apps render at 1x (sharp)
 hl.env("QT_AUTO_SCREEN_SCALE_FACTOR", "1") -- Qt X11 apps auto-scale from panel DPI
+hl.env("QT_QPA_PLATFORMTHEME", "xdgdesktopportal")
 
 -----------------------
 ----- PERMISSIONS -----
