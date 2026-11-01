@@ -51,6 +51,17 @@ QtObject {
     readonly property var blacklist: ["network"]
   }
 
+  readonly property QtObject cpuTemp: QtObject {
+    // First hwmon sensor whose name matches wins (AMD: k10temp/zenpower, Intel: coretemp)
+    readonly property var sensorNames: ["k10temp", "zenpower", "coretemp"]
+    readonly property int interval: 2000 // ms between reads
+    readonly property int warmThreshold: 70 // °C
+    readonly property int criticalThreshold: 85 // °C
+    readonly property string icon: "󰔏"
+    readonly property string clickCommand: "kitty -e btop"
+    readonly property int spacingAmount: Theme.scaled(5)
+  }
+
   readonly property QtObject battery: QtObject {
     readonly property int spacingAmount: Theme.scaled(5)
     readonly property int lowThreshold: 30

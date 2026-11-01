@@ -28,6 +28,7 @@ PanelWindow {
           anchors.verticalCenter: parent.verticalCenter
           spacing: sectionsSpacing
 
+          CpuTemp {}
           WorkspaceWindows {}
       }
 
