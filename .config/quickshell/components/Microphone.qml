@@ -69,10 +69,9 @@ BarIcon {
         onExited: if (pending) { pending = false; running = true }
     }
 
-    // Re-check on plug/unplug: port changes arrive as source/card events
-    Process {
-        id: events
-        running: true
+    // Re-check on plug/unplug: port changes arrive as source/card events.
+    // Also on every (re)start, which covers startup and pipewire-pulse restarts.
+    PersistentProcess {
         command: ["pactl", "subscribe"]
         stdout: SplitParser {
             onRead: line => {
@@ -80,17 +79,8 @@ BarIcon {
                     detector.refresh()
             }
         }
-        // pipewire-pulse restarted: resubscribe shortly
-        onExited: resubscribe.start()
+        onStarted: detector.refresh()
     }
-
-    Timer {
-        id: resubscribe
-        interval: 2000
-        onTriggered: { events.running = true; detector.refresh() }
-    }
-
-    Component.onCompleted: detector.refresh()
 
     // --- View ---
     text: root.external

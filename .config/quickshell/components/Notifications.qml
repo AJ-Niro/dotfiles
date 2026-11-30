@@ -16,6 +16,7 @@ Item {
     property color unreadColor: themeOverrides.unreadColor ?? Theme.yellow
     property color dndColor: themeOverrides.dndColor ?? Theme.gray
     property color panelOpenColor: themeOverrides.panelOpenColor ?? Theme.blue
+    property color unavailableColor: themeOverrides.unavailableColor ?? Theme.gray
 
     property string icon: Config.notifications.icon
     property string unreadIcon: Config.notifications.unreadIcon
@@ -27,6 +28,9 @@ Item {
     property int spacingAmount: Config.notifications.spacingAmount
 
     // --- State (from swaync) ---
+    // False until the first state line of the current subscription, and again
+    // whenever it stops (swaync down or restarting): count/dnd are stale then
+    property bool available: false
     property int count: 0
     property bool dnd: false
     property bool panelOpen: false
@@ -34,18 +38,23 @@ Item {
     implicitWidth: row.implicitWidth
     implicitHeight: row.implicitHeight
 
-    readonly property string currentIcon: dnd ? root.dndIcon : (count > 0 ? root.unreadIcon : root.icon)
+    readonly property string currentIcon: {
+        if (!available) return root.icon
+        if (dnd) return root.dndIcon
+        if (count > 0) return root.unreadIcon
+        return root.icon
+    }
     readonly property color currentColor: {
+        if (!available) return root.unavailableColor
         if (panelOpen) return root.panelOpenColor
         if (dnd) return root.dndColor
         if (count > 0) return root.unreadColor
         return root.normalColor
     }
 
-    // Prints one JSON line per change: { "count", "dnd", "visible", "inhibited" }
-    Process {
-        id: subscriber
-        running: true
+    // Prints one JSON line per change: { "count", "dnd", "visible", "inhibited" }.
+    // Restarts by itself when swaync restarts or isn't up yet.
+    PersistentProcess {
         command: ["swaync-client", "--subscribe"]
         stdout: SplitParser {
             onRead: line => {
@@ -54,17 +63,11 @@ Item {
                     root.count = state.count
                     root.dnd = state.dnd
                     root.panelOpen = state.visible
+                    root.available = true
                 } catch (e) {}
             }
         }
-        // swaync restarted or isn't up yet: try again shortly
-        onExited: restartTimer.start()
-    }
-
-    Timer {
-        id: restartTimer
-        interval: 2000
-        onTriggered: subscriber.running = true
+        onRunningChanged: if (!running) root.available = false
     }
 
     RowLayout {
@@ -80,7 +83,7 @@ Item {
 
         BarText {
             overrides: root.themeOverrides
-            visible: root.showCount && root.count > 0
+            visible: root.available && root.showCount && root.count > 0
             text: root.count
             color: root.currentColor
         }
