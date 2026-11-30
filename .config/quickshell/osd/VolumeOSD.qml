@@ -4,11 +4,16 @@ import QtQuick
 
 OSD {
     id: root
-    icon: root.muted ? "󰝟" : root.value >= 50 ? "󰕾" : root.value > 0 ? "󰖀" : "󰕿"
-
     // --- Internal state ---
     readonly property var sink: Pipewire.defaultAudioSink
     readonly property bool muted: root.sink ? root.sink.audio.muted : false
+
+    icon: {
+        if (root.muted) return "󰝟"
+        if (root.value >= 50) return "󰕾"
+        if (root.value > 0) return "󰖀"
+        return "󰕿"
+    }
 
     // --- Functions ---
 

@@ -26,6 +26,24 @@ Item {
     readonly property bool powered: adapter !== null && adapter.enabled
     readonly property bool connected: powered && adapter.devices.values.some(d => d.connected)
 
+    enum Status { Off, Blocked, On, Connected }
+
+    readonly property int status: {
+        if (connected) return Bluetooth.Status.Connected
+        if (powered) return Bluetooth.Status.On
+        if (blocked) return Bluetooth.Status.Blocked
+        return Bluetooth.Status.Off
+    }
+
+    // Status -> { icon, color }
+    readonly property var statusStyles: ({
+        [Bluetooth.Status.Off]: { icon: root.offIcon, color: root.offColor },
+        [Bluetooth.Status.Blocked]: { icon: root.offIcon, color: root.blockedColor },
+        [Bluetooth.Status.On]: { icon: root.onIcon, color: root.onColor },
+        [Bluetooth.Status.Connected]: { icon: root.connectedIcon, color: root.connectedColor }
+    })
+    readonly property var style: statusStyles[status]
+
     implicitWidth: icon.implicitWidth
     implicitHeight: icon.implicitHeight
 
@@ -33,11 +51,8 @@ Item {
         id: icon
         anchors.fill: parent
         overrides: root.themeOverrides
-        text: root.connected ? root.connectedIcon : (root.powered ? root.onIcon : root.offIcon)
-        color: root.connected ? root.connectedColor
-            : root.powered ? root.onColor
-            : root.blocked ? root.blockedColor
-            : root.offColor
+        text: root.style.icon
+        color: root.style.color
     }
 
     ClickArea {
