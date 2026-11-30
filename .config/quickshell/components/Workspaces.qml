@@ -28,12 +28,16 @@ RowLayout {
     property color accentColor: themeOverrides.accentColor ?? Theme.foreground
     property color notificationColor: themeOverrides.notificationColor ?? Theme.green
 
+    // Workspaces split in two groups around the separator; with an odd count
+    // the extra one goes to the second group (e.g. 7 -> 3 | 4)
+    readonly property int firstGroupCount: Math.floor(workspaceCount / 2)
+    readonly property int secondGroupCount: workspaceCount - firstGroupCount
+
     spacing: itemSpacing
 
     component WorkspaceCircle: Rectangle {
       property int wsIndex
 
-      property var ws: Hyprland.workspaces.values.find(w => w.id === wsIndex + 1)
       property bool isActive: Hyprland.focusedWorkspace?.id === (wsIndex + 1)
       property var windowsInWs: Hyprland.toplevels.values.filter(
           t => t.workspace && t.workspace.id === wsIndex + 1
@@ -75,7 +79,7 @@ RowLayout {
     }
 
     Repeater {
-      model: root.workspaceCount / 2
+      model: root.firstGroupCount
       delegate: WorkspaceCircle { wsIndex: index }
     }
 
@@ -88,7 +92,7 @@ RowLayout {
     }
 
     Repeater {
-      model: root.workspaceCount / 2
-      delegate: WorkspaceCircle { wsIndex: index + root.workspaceCount / 2}
+      model: root.secondGroupCount
+      delegate: WorkspaceCircle { wsIndex: index + root.firstGroupCount }
     }
 }
