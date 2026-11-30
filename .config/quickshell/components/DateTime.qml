@@ -115,10 +115,9 @@ Item {
     }
 
     // --- Calendar ---
-    PopupWindow {
+    SnappedPopup {
         id: calendar
         visible: false
-        color: "transparent"
 
         // Shown month (any day inside it)
         property date shownMonth: new Date()
@@ -142,18 +141,7 @@ Item {
             return cells
         }
 
-        // With fractional scaling (e.g. 1.25) a popup whose position or size isn't a
-        // whole number of physical pixels gets resampled and its borders blur, so both
-        // are snapped to the smallest logical step that maps to whole pixels (4 at 1.25)
         readonly property var barWindow: root.QsWindow.window
-        readonly property real scale: barWindow ? barWindow.devicePixelRatio : 1
-        readonly property int pixelStep: {
-            for (let step = 1; step <= 8; step++)
-                if (Math.abs(step * scale - Math.round(step * scale)) < 0.001) return step
-            return 1
-        }
-        function snap(value) { return Math.round(value / pixelStep) * pixelStep }
-        function snapUp(value) { return Math.ceil(value / pixelStep) * pixelStep }
 
         implicitWidth: snapUp(content.implicitWidth + root.calendarPadding * 2)
         implicitHeight: snapUp(content.implicitHeight + root.calendarPadding * 2)
@@ -162,8 +150,11 @@ Item {
         anchor.window: barWindow
         anchor.edges: Edges.Top | Edges.Left
         anchor.gravity: Edges.Bottom | Edges.Right
-        anchor.rect.x: barWindow ? snap(root.mapToItem(barWindow.contentItem, root.width, 0).x - implicitWidth) : 0
-        anchor.rect.y: barWindow ? snap(barWindow.height + root.calendarOffset) : 0 // below the bar, not the text
+        anchor.rect.x: barWindow
+            ? snap(root.mapToItem(barWindow.contentItem, root.width, 0).x - implicitWidth)
+            : 0
+        // below the bar, not the text
+        anchor.rect.y: barWindow ? snap(barWindow.height + root.calendarOffset) : 0
 
         // Click outside (other than the bar) or Escape closes it
         // Activated a moment after the popup maps; grabbing in the same frame makes
