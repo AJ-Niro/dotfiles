@@ -2,7 +2,7 @@ import Quickshell.Networking
 import QtQuick
 import QtQuick.Layouts
 import "../config"
-import "common"
+import "../common"
 
 // Network status from NetworkManager (wifi signal + SSID, or wired); click opens a TUI
 Item {

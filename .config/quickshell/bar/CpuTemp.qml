@@ -2,7 +2,7 @@ import Quickshell.Io
 import QtQuick
 import QtQuick.Layouts
 import "../config"
-import "common"
+import "../common"
 
 // CPU temperature from hwmon; click opens btop
 Item {

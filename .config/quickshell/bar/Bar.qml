@@ -3,7 +3,6 @@ import Quickshell.Wayland
 import QtQuick
 import QtQuick.Layouts
 import "../config"
-import "../components"
 
 PanelWindow {
   implicitHeight: Config.bar.height

@@ -2,8 +2,8 @@ import Quickshell
 import QtQuick
 import QtQuick.Layouts
 import "../config"
-import "common"
-import "popups"
+import "../common"
+import "../popups"
 
 // Date + time; click opens a month calendar below it
 Item {

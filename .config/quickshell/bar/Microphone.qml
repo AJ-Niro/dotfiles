@@ -2,7 +2,7 @@ import Quickshell.Io
 import Quickshell.Services.Pipewire
 import QtQuick
 import "../config"
-import "common"
+import "../common"
 
 // Default Pipewire source (mic): internal vs external (jack, USB, Bluetooth)
 // Left click toggles mute, right click opens the mixer

@@ -2,7 +2,7 @@ import Quickshell
 import Quickshell.Hyprland
 import QtQuick
 import QtQuick.Layouts
-import "../../config"
+import "../config"
 import "../common"
 
 // Month calendar below `anchorItem`, right edges aligned. Header arrows,

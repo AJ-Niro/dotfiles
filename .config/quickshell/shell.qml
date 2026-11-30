@@ -1,7 +1,6 @@
 import Quickshell
-import "./config"
-import "./components"
-import "./widgets"
+import "./bar"
+import "./osd"
 
 Scope {
   Bar {}

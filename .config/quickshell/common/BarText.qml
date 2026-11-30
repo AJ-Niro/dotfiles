@@ -1,5 +1,5 @@
 import QtQuick
-import "../../config"
+import "../config"
 
 // Text in the bar's font. Pass the component's Theme.overrides entry as
 // `overrides` to apply its fontFamily / fontSize / fontWeight keys.

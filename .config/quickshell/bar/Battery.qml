@@ -2,7 +2,7 @@ import Quickshell.Services.UPower
 import QtQuick
 import QtQuick.Layouts
 import "../config"
-import "common"
+import "../common"
 
 RowLayout {
     id: root

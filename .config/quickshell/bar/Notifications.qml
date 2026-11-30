@@ -2,7 +2,7 @@ import Quickshell.Io
 import QtQuick
 import QtQuick.Layouts
 import "../config"
-import "common"
+import "../common"
 
 // swaync status (count, do-not-disturb, panel open)
 // Left click toggles the panel, right click toggles DND, middle click clears all

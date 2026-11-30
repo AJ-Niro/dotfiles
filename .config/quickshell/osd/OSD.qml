@@ -3,7 +3,7 @@ import Quickshell.Wayland
 import QtQuick
 import QtQuick.Layouts
 import "../config"
-import "common"
+import "../common"
 
 // Its own layer-shell surface on the overlay layer, so it shows above
 // fullscreen windows (a popup of the bar would be hidden with the bar).

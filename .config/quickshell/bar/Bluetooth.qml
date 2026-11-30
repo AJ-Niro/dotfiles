@@ -1,7 +1,7 @@
 import Quickshell.Bluetooth as Bt // aliased: this file is also named Bluetooth
 import QtQuick
 import "../config"
-import "common"
+import "../common"
 
 // Bluetooth adapter state (icon only, no device names); click opens bluetui
 BarIcon {

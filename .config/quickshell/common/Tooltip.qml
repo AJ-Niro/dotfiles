@@ -1,6 +1,6 @@
 import Quickshell
 import QtQuick
-import "../../config"
+import "../config"
 
 // Hover tooltip below `target`, left edges aligned. Visible while `shown` is
 // true and there's text. Sizes come from Config.tooltip; pass the component's
