@@ -4,7 +4,8 @@ import QtQuick.Layouts
 import "../config"
 import "../common"
 
-RowLayout {
+// Workspace rings around a separator: dot = active / has windows, green = urgent
+Item {
     id: root
 
     // --- Typography (defaults from Theme, per-component overrides in Theme.overrides.workspaces) ---
@@ -30,7 +31,8 @@ RowLayout {
     readonly property int firstGroupCount: Math.floor(workspaceCount / 2)
     readonly property int secondGroupCount: workspaceCount - firstGroupCount
 
-    spacing: itemSpacing
+    implicitWidth: row.implicitWidth
+    implicitHeight: row.implicitHeight
 
     component WorkspaceCircle: Rectangle {
       property int wsIndex
@@ -75,19 +77,25 @@ RowLayout {
       }
     }
 
-    Repeater {
-      model: root.firstGroupCount
-      delegate: WorkspaceCircle { wsIndex: index }
-    }
+    RowLayout {
+      id: row
+      anchors.fill: parent
+      spacing: root.itemSpacing
 
-    BarIcon {
-      overrides: root.themeOverrides
-      text: root.separatorIcon
-      color: root.accentColor 
-    }
+      Repeater {
+        model: root.firstGroupCount
+        delegate: WorkspaceCircle { wsIndex: index }
+      }
 
-    Repeater {
-      model: root.secondGroupCount
-      delegate: WorkspaceCircle { wsIndex: index + root.firstGroupCount }
+      BarIcon {
+        overrides: root.themeOverrides
+        text: root.separatorIcon
+        color: root.accentColor 
+      }
+
+      Repeater {
+        model: root.secondGroupCount
+        delegate: WorkspaceCircle { wsIndex: index + root.firstGroupCount }
+      }
     }
 }

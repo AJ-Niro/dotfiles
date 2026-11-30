@@ -7,7 +7,8 @@ import QtQuick.Layouts
 import "../config"
 import "../common"
 
-RowLayout {
+// Windows on the focused workspace; click focuses one, hover shows its title
+Item {
     id: root
 
     // --- Typography (defaults from Theme, per-component overrides in Theme.overrides.workspaceWindows) ---
@@ -26,7 +27,8 @@ RowLayout {
     property real emptyTextOpacity: Config.workspaceWindows.emptyTextOpacity
     property color emptyTextColor: themeOverrides.emptyTextColor ?? Theme.foreground
 
-    spacing: root.itemSpacing
+    implicitWidth: row.implicitWidth
+    implicitHeight: row.implicitHeight
 
     property int currentWorkspaceId: Hyprland.focusedWorkspace?.id ?? -1
     property var windows: Hyprland.toplevels.values.filter(
@@ -103,62 +105,68 @@ RowLayout {
         }
     }
 
-    Repeater {
-        model: root.windows
-        delegate: Item {
-            id: windowItem
-            required property var modelData
+    RowLayout {
+        id: row
+        anchors.fill: parent
+        spacing: root.itemSpacing
 
-            implicitWidth: root.iconSize
-            implicitHeight: root.iconSize + root.focusedUnderlineHeight + root.itemExtraHeight
-            Layout.alignment: Qt.AlignVCenter
+        Repeater {
+            model: root.windows
+            delegate: Item {
+                id: windowItem
+                required property var modelData
 
-            IconImage {
-                id: icon
-                anchors.horizontalCenter: parent.horizontalCenter
-                anchors.verticalCenter: parent.verticalCenter
-                implicitSize: root.iconSize
-                source: Quickshell.iconPath(root.iconFor(windowItem.modelData), "image-missing")
-            }
+                implicitWidth: root.iconSize
+                implicitHeight: root.iconSize + root.focusedUnderlineHeight + root.itemExtraHeight
+                Layout.alignment: Qt.AlignVCenter
 
-            Rectangle {
-                visible: root.isFocused(windowItem.modelData)
-                color: root.focusedUnderlineColor
-                radius: height / 2
-
-                height: root.focusedUnderlineHeight
-                width: icon.width + (root.focusedUnderlineOverhang * 2)
-
-                anchors.horizontalCenter: parent.horizontalCenter
-                anchors.top: icon.bottom
-                anchors.topMargin: root.focusedUnderlineGap
-            }
-
-            MouseArea {
-                anchors.fill: parent
-                hoverEnabled: true
-                z: 1000
-                onEntered: {
-                    tooltip.target = windowItem
-                    tooltip.text = root.truncateTitle(windowItem.modelData.title)
-                    tooltip.shown = true
+                IconImage {
+                    id: icon
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    anchors.verticalCenter: parent.verticalCenter
+                    implicitSize: root.iconSize
+                    source: Quickshell.iconPath(root.iconFor(windowItem.modelData), "image-missing")
                 }
-                onExited: tooltip.shown = false
-                onClicked: root.focusWindow(windowItem.modelData)
+
+                Rectangle {
+                    visible: root.isFocused(windowItem.modelData)
+                    color: root.focusedUnderlineColor
+                    radius: height / 2
+
+                    height: root.focusedUnderlineHeight
+                    width: icon.width + (root.focusedUnderlineOverhang * 2)
+
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    anchors.top: icon.bottom
+                    anchors.topMargin: root.focusedUnderlineGap
+                }
+
+                MouseArea {
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    z: 1000
+                    onEntered: {
+                        tooltip.target = windowItem
+                        tooltip.text = root.truncateTitle(windowItem.modelData.title)
+                        tooltip.shown = true
+                    }
+                    onExited: tooltip.shown = false
+                    onClicked: root.focusWindow(windowItem.modelData)
+                }
             }
+        }
+
+        BarText {
+            overrides: root.themeOverrides
+            visible: root.windows.length === 0
+            text: root.emptyText
+            color: root.emptyTextColor
+            opacity: root.emptyTextOpacity
         }
     }
 
     Tooltip {
         id: tooltip
         overrides: root.themeOverrides
-    }
-
-    BarText {
-        overrides: root.themeOverrides
-        visible: root.windows.length === 0
-        text: root.emptyText
-        color: root.emptyTextColor
-        opacity: root.emptyTextOpacity
     }
 }

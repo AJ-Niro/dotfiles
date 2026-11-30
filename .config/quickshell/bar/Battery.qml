@@ -4,7 +4,8 @@ import QtQuick.Layouts
 import "../config"
 import "../common"
 
-RowLayout {
+// Battery level and charging state from UPower (no click action)
+Item {
     id: root
 
     // --- Typography (defaults from Theme, per-component overrides in Theme.overrides.battery) ---
@@ -22,7 +23,8 @@ RowLayout {
 
     property bool showPercentage: Config.battery.showPercentage
 
-    spacing: root.spacingAmount
+    implicitWidth: row.implicitWidth
+    implicitHeight: row.implicitHeight
 
     property var device: UPower.displayDevice
     property int percentage: device ? Math.round(device.percentage * 100) : 0
@@ -52,16 +54,22 @@ RowLayout {
         return "󰁹"
     }
 
-    BarIcon {
-        overrides: root.themeOverrides
-        text: root.batteryIcon()
-        color: root.batteryColor()
-    }
+    RowLayout {
+        id: row
+        anchors.fill: parent
+        spacing: root.spacingAmount
 
-    BarText {
-        overrides: root.themeOverrides
-        visible: root.showPercentage
-        text: root.percentage + "%"
-        color: root.batteryColor()
+        BarIcon {
+            overrides: root.themeOverrides
+            text: root.batteryIcon()
+            color: root.batteryColor()
+        }
+
+        BarText {
+            overrides: root.themeOverrides
+            visible: root.showPercentage
+            text: root.percentage + "%"
+            color: root.batteryColor()
+        }
     }
 }

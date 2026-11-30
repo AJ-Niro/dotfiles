@@ -4,12 +4,11 @@ import "../config"
 import "../common"
 
 // Bluetooth adapter state (icon only, no device names); click opens bluetui
-BarIcon {
+Item {
     id: root
 
     // --- Typography (defaults from Theme, per-component overrides in Theme.overrides.bluetooth) ---
     readonly property var themeOverrides: Theme.overrides.bluetooth ?? ({})
-    overrides: root.themeOverrides
 
     property color onColor: themeOverrides.onColor ?? Theme.foreground
     property color connectedColor: themeOverrides.connectedColor ?? Theme.blue
@@ -27,11 +26,19 @@ BarIcon {
     readonly property bool powered: adapter !== null && adapter.enabled
     readonly property bool connected: powered && adapter.devices.values.some(d => d.connected)
 
-    text: root.connected ? root.connectedIcon : (root.powered ? root.onIcon : root.offIcon)
-    color: root.connected ? root.connectedColor
-        : root.powered ? root.onColor
-        : root.blocked ? root.blockedColor
-        : root.offColor
+    implicitWidth: icon.implicitWidth
+    implicitHeight: icon.implicitHeight
+
+    BarIcon {
+        id: icon
+        anchors.fill: parent
+        overrides: root.themeOverrides
+        text: root.connected ? root.connectedIcon : (root.powered ? root.onIcon : root.offIcon)
+        color: root.connected ? root.connectedColor
+            : root.powered ? root.onColor
+            : root.blocked ? root.blockedColor
+            : root.offColor
+    }
 
     ClickArea {
         leftCommand: root.clickCommand

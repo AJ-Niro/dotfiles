@@ -5,7 +5,8 @@ import QtQuick.Layouts
 import "../config"
 import "../common"
 
-RowLayout {
+// Tray icons; left click activates the item, hover shows its title
+Item {
     id: root
 
     // --- Typography (defaults from Theme, per-component overrides in Theme.overrides.systemTray) ---
@@ -17,41 +18,48 @@ RowLayout {
     // Match against each item's id/title — case-insensitive substring match
     property var blacklist: Config.systemTray.blacklist
 
-    spacing: root.itemSpacing
+    implicitWidth: row.implicitWidth
+    implicitHeight: row.implicitHeight
 
     function isBlacklisted(item) {
         const haystack = ((item.id || "") + " " + (item.title || "")).toLowerCase()
         return root.blacklist.some(term => haystack.includes(term.toLowerCase()))
     }
 
-    Repeater {
-        model: SystemTray.items
+    RowLayout {
+        id: row
+        anchors.fill: parent
+        spacing: root.itemSpacing
 
-        delegate: Item {
-            id: trayItem
-            required property var modelData
+        Repeater {
+            model: SystemTray.items
 
-            visible: !root.isBlacklisted(modelData)
-            implicitWidth: visible ? root.iconSize : 0
-            implicitHeight: root.iconSize
-            Layout.alignment: Qt.AlignVCenter
+            delegate: Item {
+                id: trayItem
+                required property var modelData
 
-            Image {
-                anchors.fill: parent
-                source: trayItem.modelData.icon
-                fillMode: Image.PreserveAspectFit
-            }
+                visible: !root.isBlacklisted(modelData)
+                implicitWidth: visible ? root.iconSize : 0
+                implicitHeight: root.iconSize
+                Layout.alignment: Qt.AlignVCenter
 
-            MouseArea {
-                anchors.fill: parent
-                hoverEnabled: true
-                onClicked: trayItem.modelData.activate()
-                onEntered: {
-                    tooltip.target = trayItem
-                    tooltip.text = trayItem.modelData.tooltipTitle || trayItem.modelData.title || ""
-                    tooltip.shown = true
+                Image {
+                    anchors.fill: parent
+                    source: trayItem.modelData.icon
+                    fillMode: Image.PreserveAspectFit
                 }
-                onExited: tooltip.shown = false
+
+                MouseArea {
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    onClicked: trayItem.modelData.activate()
+                    onEntered: {
+                        tooltip.target = trayItem
+                        tooltip.text = trayItem.modelData.tooltipTitle || trayItem.modelData.title || ""
+                        tooltip.shown = true
+                    }
+                    onExited: tooltip.shown = false
+                }
             }
         }
     }

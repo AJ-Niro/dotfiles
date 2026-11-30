@@ -6,12 +6,11 @@ import "../common"
 
 // Default Pipewire source (mic): internal vs external (jack, USB, Bluetooth)
 // Left click toggles mute, right click opens the mixer
-BarIcon {
+Item {
     id: root
 
     // --- Typography (defaults from Theme, per-component overrides in Theme.overrides.microphone) ---
     readonly property var themeOverrides: Theme.overrides.microphone ?? ({})
-    overrides: root.themeOverrides
 
     property color activeColor: themeOverrides.activeColor ?? Theme.foreground
     property color mutedColor: themeOverrides.mutedColor ?? Theme.red
@@ -29,6 +28,9 @@ BarIcon {
     readonly property bool available: source !== null && source.audio !== null
     readonly property bool muted: available ? source.audio.muted : true
     property bool external: false
+
+    implicitWidth: icon.implicitWidth
+    implicitHeight: icon.implicitHeight
 
     // Binds the source so its audio properties are live and writable
     PwObjectTracker {
@@ -83,10 +85,15 @@ BarIcon {
     }
 
     // --- View ---
-    text: root.external
-        ? (root.muted ? root.externalMutedIcon : root.externalIcon)
-        : (root.muted ? root.internalMutedIcon : root.internalIcon)
-    color: !root.available ? root.unavailableColor : (root.muted ? root.mutedColor : root.activeColor)
+    BarIcon {
+        id: icon
+        anchors.fill: parent
+        overrides: root.themeOverrides
+        text: root.external
+            ? (root.muted ? root.externalMutedIcon : root.externalIcon)
+            : (root.muted ? root.internalMutedIcon : root.internalIcon)
+        color: !root.available ? root.unavailableColor : (root.muted ? root.mutedColor : root.activeColor)
+    }
 
     ClickArea {
         rightCommand: root.rightClickCommand
