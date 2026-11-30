@@ -1,4 +1,3 @@
-import Quickshell
 import Quickshell.Networking
 import QtQuick
 import QtQuick.Layouts
@@ -131,12 +130,10 @@ Item {
         }
     }
 
-    MouseArea {
+    ClickArea {
         id: mouseArea
-        anchors.fill: parent
         hoverEnabled: true
-        cursorShape: Qt.PointingHandCursor
-        onClicked: Quickshell.execDetached(["sh", "-c", root.clickCommand])
+        leftCommand: root.clickCommand
     }
 
     // --- Tooltip with the full name, only when the label is cut ---

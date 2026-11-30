@@ -1,4 +1,3 @@
-import Quickshell
 import Quickshell.Io
 import QtQuick
 import QtQuick.Layouts
@@ -87,15 +86,9 @@ Item {
         }
     }
 
-    MouseArea {
-        anchors.fill: parent
-        cursorShape: Qt.PointingHandCursor
-        acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
-        onClicked: mouse => {
-            const command = mouse.button === Qt.RightButton ? root.toggleDndCommand
-                : mouse.button === Qt.MiddleButton ? root.clearAllCommand
-                : root.togglePanelCommand
-            Quickshell.execDetached(["sh", "-c", command])
-        }
+    ClickArea {
+        leftCommand: root.togglePanelCommand
+        rightCommand: root.toggleDndCommand
+        middleCommand: root.clearAllCommand
     }
 }

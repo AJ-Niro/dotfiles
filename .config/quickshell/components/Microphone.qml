@@ -1,4 +1,3 @@
-import Quickshell
 import Quickshell.Io
 import Quickshell.Services.Pipewire
 import QtQuick
@@ -99,15 +98,10 @@ BarIcon {
         : (root.muted ? root.internalMutedIcon : root.internalIcon)
     color: !root.available ? root.unavailableColor : (root.muted ? root.mutedColor : root.activeColor)
 
-    MouseArea {
-        anchors.fill: parent
-        cursorShape: Qt.PointingHandCursor
-        acceptedButtons: Qt.LeftButton | Qt.RightButton
-        onClicked: mouse => {
-            if (mouse.button === Qt.RightButton)
-                Quickshell.execDetached(["sh", "-c", root.rightClickCommand])
-            else if (root.available)
-                root.source.audio.muted = !root.source.audio.muted
+    ClickArea {
+        rightCommand: root.rightClickCommand
+        onLeftClicked: {
+            if (root.available) root.source.audio.muted = !root.source.audio.muted
         }
     }
 }

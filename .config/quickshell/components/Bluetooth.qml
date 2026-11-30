@@ -1,4 +1,3 @@
-import Quickshell
 import Quickshell.Bluetooth as Bt // aliased: this file is also named Bluetooth
 import QtQuick
 import "../config"
@@ -34,9 +33,7 @@ BarIcon {
         : root.blocked ? root.blockedColor
         : root.offColor
 
-    MouseArea {
-        anchors.fill: parent
-        cursorShape: Qt.PointingHandCursor
-        onClicked: Quickshell.execDetached(["sh", "-c", root.clickCommand])
+    ClickArea {
+        leftCommand: root.clickCommand
     }
 }

@@ -105,10 +105,8 @@ Item {
         }
     }
 
-    MouseArea {
-        anchors.fill: parent
-        cursorShape: Qt.PointingHandCursor
-        onClicked: {
+    ClickArea {
+        onLeftClicked: {
             if (!calendar.visible) calendar.showMonth(clock.date)
             calendar.visible = !calendar.visible
         }
@@ -215,12 +213,10 @@ Item {
                             color: headerMouse.containsMouse ? root.openColor : root.calendarHeaderColor
                             font.weight: Font.Bold
 
-                            MouseArea {
+                            ClickArea {
                                 id: headerMouse
-                                anchors.fill: parent
                                 hoverEnabled: true
-                                cursorShape: Qt.PointingHandCursor
-                                onClicked: {
+                                onLeftClicked: {
                                     if (parent.modelData === "prev") calendar.shiftMonth(-1)
                                     else if (parent.modelData === "next") calendar.shiftMonth(1)
                                     else calendar.showMonth(clock.date)
