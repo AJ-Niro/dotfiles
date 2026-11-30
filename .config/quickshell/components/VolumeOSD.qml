@@ -9,21 +9,12 @@ OSD {
     // --- Internal state ---
     readonly property var sink: Pipewire.defaultAudioSink
     readonly property bool muted: root.sink ? root.sink.audio.muted : false
-    property bool hasReadInitialValue: false
 
     // --- Functions ---
 
     function syncFromSink() {
         if (!root.sink) return
-
-        root.value = Math.round(root.sink.audio.volume * 100)
-
-        if (!root.hasReadInitialValue) {
-            root.hasReadInitialValue = true
-            return
-        }
-
-        root.popUp()
+        root.show(Math.round(root.sink.audio.volume * 100))
     }
 
     onSinkChanged: root.syncFromSink()

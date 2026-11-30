@@ -9,7 +9,6 @@ OSD {
     // --- Internal state ---
     property string deviceName: ""
     property int maxBrightness: 1
-    property bool hasReadInitialValue: false
 
     // --- Functions ---
 
@@ -20,15 +19,7 @@ OSD {
     function onBrightnessFileLoaded(rawText) {
         const raw = parseInt(rawText)
         if (isNaN(raw)) return
-
-        root.value = percentFromRaw(raw)
-
-        if (!root.hasReadInitialValue) {
-            root.hasReadInitialValue = true
-            return
-        }
-
-        root.popUp()
+        root.show(root.percentFromRaw(raw))
     }
 
     // --- Device discovery (runs once at startup) ---

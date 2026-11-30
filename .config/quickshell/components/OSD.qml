@@ -44,6 +44,19 @@ PopupWindow {
 
     // --- Functions ---
 
+    // The first call is the initial read at startup: it sets the value
+    // without popping up
+    property bool hasInitialValue: false
+
+    function show(newValue) {
+        root.value = newValue
+        if (!root.hasInitialValue) {
+            root.hasInitialValue = true
+            return
+        }
+        root.popUp()
+    }
+
     function popUp() {
         root.visible = true
         hideTimer.restart()
