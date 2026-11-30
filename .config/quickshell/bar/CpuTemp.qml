@@ -28,11 +28,23 @@ Item {
     implicitWidth: row.implicitWidth
     implicitHeight: row.implicitHeight
 
-    function tempColor() {
-        if (temperature >= root.criticalThreshold) return root.criticalColor
-        if (temperature >= root.warmThreshold) return root.warmColor
-        return root.normalColor
+    enum Status { Unknown, Normal, Warm, Critical }
+
+    readonly property int status: {
+        if (temperature < 0) return CpuTemp.Status.Unknown
+        if (temperature >= root.criticalThreshold) return CpuTemp.Status.Critical
+        if (temperature >= root.warmThreshold) return CpuTemp.Status.Warm
+        return CpuTemp.Status.Normal
     }
+
+    // Status -> { label, color }
+    readonly property var statusStyles: ({
+        [CpuTemp.Status.Unknown]: { label: "--°C", color: root.normalColor },
+        [CpuTemp.Status.Normal]: { label: root.temperature + "°C", color: root.normalColor },
+        [CpuTemp.Status.Warm]: { label: root.temperature + "°C", color: root.warmColor },
+        [CpuTemp.Status.Critical]: { label: root.temperature + "°C", color: root.criticalColor }
+    })
+    readonly property var style: statusStyles[status]
 
     // Looks the sensor up by name on every read, hwmonN numbering isn't stable across boots
     Process {
@@ -65,13 +77,13 @@ Item {
         BarIcon {
             overrides: root.themeOverrides
             text: root.icon
-            color: root.tempColor()
+            color: root.style.color
         }
 
         BarText {
             overrides: root.themeOverrides
-            text: root.temperature < 0 ? "--°C" : root.temperature + "°C"
-            color: root.tempColor()
+            text: root.style.label
+            color: root.style.color
         }
     }
 

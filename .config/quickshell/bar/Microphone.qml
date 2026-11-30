@@ -29,6 +29,25 @@ Item {
     readonly property bool muted: available ? source.audio.muted : true
     property bool external: false
 
+    enum Status { Unavailable, Muted, Active }
+
+    readonly property int status: {
+        if (!available) return Microphone.Status.Unavailable
+        if (muted) return Microphone.Status.Muted
+        return Microphone.Status.Active
+    }
+
+    readonly property string mutedIcon: external ? root.externalMutedIcon : root.internalMutedIcon
+    readonly property string activeIcon: external ? root.externalIcon : root.internalIcon
+
+    // Status -> { icon, color }
+    readonly property var statusStyles: ({
+        [Microphone.Status.Unavailable]: { icon: root.mutedIcon, color: root.unavailableColor },
+        [Microphone.Status.Muted]: { icon: root.mutedIcon, color: root.mutedColor },
+        [Microphone.Status.Active]: { icon: root.activeIcon, color: root.activeColor }
+    })
+    readonly property var style: statusStyles[status]
+
     implicitWidth: icon.implicitWidth
     implicitHeight: icon.implicitHeight
 
@@ -89,10 +108,8 @@ Item {
         id: icon
         anchors.fill: parent
         overrides: root.themeOverrides
-        text: root.external
-            ? (root.muted ? root.externalMutedIcon : root.externalIcon)
-            : (root.muted ? root.internalMutedIcon : root.internalIcon)
-        color: !root.available ? root.unavailableColor : (root.muted ? root.mutedColor : root.activeColor)
+        text: root.style.icon
+        color: root.style.color
     }
 
     ClickArea {

@@ -31,17 +31,17 @@ Item {
     property bool isCharging: device ? device.state === UPowerDeviceState.Charging : false
     property bool isFull: device ? device.state === UPowerDeviceState.FullyCharged : false
 
-    function batteryColor() {
-        if (isCharging || isFull) return root.chargingColor
-        if (percentage <= root.criticalThreshold) return root.criticalColor
-        if (percentage <= root.lowThreshold) return root.lowColor
-        return root.normalColor
+    enum Status { Normal, Low, Critical, Charging, Full }
+
+    readonly property int status: {
+        if (isCharging) return Battery.Status.Charging
+        if (isFull) return Battery.Status.Full
+        if (percentage <= root.criticalThreshold) return Battery.Status.Critical
+        if (percentage <= root.lowThreshold) return Battery.Status.Low
+        return Battery.Status.Normal
     }
 
-    function batteryIcon() {
-        if (isCharging) return "󰂄"
-        if (isFull) return "󰁹"
-
+    readonly property string levelIcon: {
         if (percentage <= 10) return "󰁺"
         if (percentage <= 20) return "󰁻"
         if (percentage <= 30) return "󰁼"
@@ -54,6 +54,16 @@ Item {
         return "󰁹"
     }
 
+    // Status -> { icon, color }
+    readonly property var statusStyles: ({
+        [Battery.Status.Normal]: { icon: root.levelIcon, color: root.normalColor },
+        [Battery.Status.Low]: { icon: root.levelIcon, color: root.lowColor },
+        [Battery.Status.Critical]: { icon: root.levelIcon, color: root.criticalColor },
+        [Battery.Status.Charging]: { icon: "󰂄", color: root.chargingColor },
+        [Battery.Status.Full]: { icon: "󰁹", color: root.chargingColor }
+    })
+    readonly property var style: statusStyles[status]
+
     RowLayout {
         id: row
         anchors.fill: parent
@@ -61,15 +71,15 @@ Item {
 
         BarIcon {
             overrides: root.themeOverrides
-            text: root.batteryIcon()
-            color: root.batteryColor()
+            text: root.style.icon
+            color: root.style.color
         }
 
         BarText {
             overrides: root.themeOverrides
             visible: root.showPercentage
             text: root.percentage + "%"
-            color: root.batteryColor()
+            color: root.style.color
         }
     }
 }

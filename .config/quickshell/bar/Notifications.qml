@@ -38,19 +38,26 @@ Item {
     implicitWidth: row.implicitWidth
     implicitHeight: row.implicitHeight
 
-    readonly property string currentIcon: {
-        if (!available) return root.icon
-        if (dnd) return root.dndIcon
-        if (count > 0) return root.unreadIcon
-        return root.icon
+    enum Status { Unavailable, Idle, Unread, Dnd }
+
+    readonly property int status: {
+        if (!available) return Notifications.Status.Unavailable
+        if (dnd) return Notifications.Status.Dnd
+        if (count > 0) return Notifications.Status.Unread
+        return Notifications.Status.Idle
     }
-    readonly property color currentColor: {
-        if (!available) return root.unavailableColor
-        if (panelOpen) return root.panelOpenColor
-        if (dnd) return root.dndColor
-        if (count > 0) return root.unreadColor
-        return root.normalColor
-    }
+
+    // Status -> { icon, color }
+    readonly property var statusStyles: ({
+        [Notifications.Status.Unavailable]: { icon: root.icon, color: root.unavailableColor },
+        [Notifications.Status.Idle]: { icon: root.icon, color: root.normalColor },
+        [Notifications.Status.Unread]: { icon: root.unreadIcon, color: root.unreadColor },
+        [Notifications.Status.Dnd]: { icon: root.dndIcon, color: root.dndColor }
+    })
+    readonly property var style: statusStyles[status]
+
+    // An open panel overrides the status color, but not the icon
+    readonly property color currentColor: available && panelOpen ? root.panelOpenColor : style.color
 
     // Prints one JSON line per change: { "count", "dnd", "visible", "inhibited" }.
     // Restarts by itself when swaync restarts or isn't up yet.
@@ -77,7 +84,7 @@ Item {
 
         BarIcon {
             overrides: root.themeOverrides
-            text: root.currentIcon
+            text: root.style.icon
             color: root.currentColor
         }
 

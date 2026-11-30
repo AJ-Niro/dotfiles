@@ -35,49 +35,34 @@ Item {
         ?? devices.find(d => d.type === DeviceType.Wifi) ?? null
     readonly property var wifiNetwork: wifiDevice ? (wifiDevice.networks.values.find(n => n.connected) ?? null) : null
 
-    // "wired" | "wifi" | "disconnected" | "off"
-    readonly property string status: {
-        if (wiredDevice) return "wired"
-        if (wifiNetwork) return "wifi"
-        if (!Networking.wifiEnabled) return "off"
-        return "disconnected"
+    enum Status { Off, Disconnected, Wireless, Wired }
+
+    readonly property int status: {
+        if (wiredDevice) return Wifi.Status.Wired
+        if (wifiNetwork) return Wifi.Status.Wireless
+        if (!Networking.wifiEnabled) return Wifi.Status.Off
+        return Wifi.Status.Disconnected
     }
 
-    implicitWidth: row.implicitWidth
-    implicitHeight: row.implicitHeight
-
-    function signalIcon() {
-        // signalStrength is 0..1, signalIcons go weakest -> strongest
+    // signalStrength is 0..1, signalIcons go weakest -> strongest
+    readonly property string signalIcon: {
+        if (!wifiNetwork) return ""
         const levels = root.signalIcons.length
         const index = Math.min(levels - 1, Math.floor(wifiNetwork.signalStrength * levels))
         return root.signalIcons[Math.max(0, index)]
     }
 
-    readonly property string icon: {
-        switch (status) {
-        case "wired": return root.wiredIcon
-        case "wifi": return signalIcon()
-        case "off": return root.offIcon
-        default: return root.disconnectedIcon
-        }
-    }
+    // Status -> { icon, label, color }
+    readonly property var statusStyles: ({
+        [Wifi.Status.Off]: { icon: root.offIcon, label: root.offText, color: root.offColor },
+        [Wifi.Status.Disconnected]: { icon: root.disconnectedIcon, label: root.disconnectedText, color: root.disconnectedColor },
+        [Wifi.Status.Wireless]: { icon: root.signalIcon, label: root.wifiNetwork?.name ?? "", color: root.connectedColor },
+        [Wifi.Status.Wired]: { icon: root.wiredIcon, label: root.wiredText, color: root.connectedColor }
+    })
+    readonly property var style: statusStyles[status]
 
-    readonly property string label: {
-        switch (status) {
-        case "wired": return root.wiredText
-        case "wifi": return wifiNetwork.name
-        case "off": return root.offText
-        default: return root.disconnectedText
-        }
-    }
-
-    readonly property color statusColor: {
-        switch (status) {
-        case "off": return root.offColor
-        case "disconnected": return root.disconnectedColor
-        default: return root.connectedColor
-        }
-    }
+    implicitWidth: row.implicitWidth
+    implicitHeight: row.implicitHeight
 
     // --- Fixed width: widest status icon + width of labelWidthText ---
     readonly property var allIcons: signalIcons.concat([wiredIcon, disconnectedIcon, offIcon])
@@ -115,8 +100,8 @@ Item {
             overrides: root.themeOverrides
             Layout.preferredWidth: root.iconWidth
             horizontalAlignment: Text.AlignHCenter
-            text: root.icon
-            color: root.statusColor
+            text: root.style.icon
+            color: root.style.color
         }
 
         BarText {
@@ -125,8 +110,8 @@ Item {
             visible: root.showName
             Layout.preferredWidth: Math.ceil(labelMetrics.advanceWidth)
             elide: Text.ElideRight
-            text: root.label
-            color: root.statusColor
+            text: root.style.label
+            color: root.style.color
         }
     }
 
@@ -139,7 +124,7 @@ Item {
     // --- Tooltip with the full name, only when the label is cut ---
     Tooltip {
         target: root
-        text: root.label
+        text: root.style.label
         shown: mouseArea.containsMouse && labelText.visible && labelText.truncated
         overrides: root.themeOverrides
     }
