@@ -2,6 +2,7 @@ import Quickshell
 import QtQuick
 import QtQuick.Layouts
 import "../config"
+import "common"
 
 PopupWindow {
     id: root
@@ -9,9 +10,6 @@ PopupWindow {
 
     // --- Typography (defaults from Theme, per-component overrides in Theme.overrides.osd) ---
     readonly property var themeOverrides: Theme.overrides.osd ?? ({})
-    property string fontFamily: themeOverrides.fontFamily ?? Theme.font.family
-    property int fontSize: themeOverrides.fontSize ?? Theme.font.size
-    property int fontWeight: themeOverrides.fontWeight ?? Theme.font.weight
     property int iconSize: themeOverrides.iconSize ?? Theme.icon.size
 
     // --- Public API ---
@@ -70,12 +68,10 @@ PopupWindow {
             anchors.centerIn: parent
             spacing: root.contentSpacing
 
-            Text {
+            BarIcon {
+                overrides: root.themeOverrides
                 text: root.icon
                 color: root.textColor
-                font.family: root.fontFamily
-                font.pixelSize: root.iconSize
-                font.weight: root.fontWeight
                 horizontalAlignment: Text.AlignHCenter
                 Layout.preferredWidth: root.iconSize
                 Layout.alignment: Qt.AlignVCenter
@@ -99,12 +95,11 @@ PopupWindow {
                 }
             }
 
-            Text {
+            BarText {
+                id: percentText
+                overrides: root.themeOverrides
                 text: root.value + "%"
                 color: root.textColor
-                font.family: root.fontFamily
-                font.pixelSize: root.fontSize
-                font.weight: root.fontWeight
                 Layout.alignment: Qt.AlignVCenter
                 Layout.minimumWidth: metrics.advanceWidth
             }
@@ -113,9 +108,7 @@ PopupWindow {
 
     TextMetrics {
         id: metrics
-        font.family: root.fontFamily
-        font.pixelSize: root.fontSize
-        font.weight: root.fontWeight
+        font: percentText.font
         text: "100%"
     }
 }

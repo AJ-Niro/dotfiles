@@ -2,16 +2,13 @@ import Quickshell.Hyprland
 import QtQuick
 import QtQuick.Layouts
 import "../config"
+import "common"
 
 RowLayout {
     id: root
 
     // --- Typography (defaults from Theme, per-component overrides in Theme.overrides.workspaces) ---
     readonly property var themeOverrides: Theme.overrides.workspaces ?? ({})
-    property string fontFamily: themeOverrides.fontFamily ?? Theme.font.family
-    property int fontSize: themeOverrides.fontSize ?? Theme.font.size
-    property int fontWeight: themeOverrides.fontWeight ?? Theme.font.weight
-    property int iconSize: themeOverrides.iconSize ?? Theme.icon.size
 
     property int workspaceCount: Config.workspaces.workspaceCount
     property int itemSpacing: Config.workspaces.itemSpacing
@@ -83,12 +80,10 @@ RowLayout {
       delegate: WorkspaceCircle { wsIndex: index }
     }
 
-    Text {
+    BarIcon {
+      overrides: root.themeOverrides
       text: root.separatorIcon
       color: root.accentColor 
-      font.family: root.fontFamily
-      font.pixelSize: root.iconSize
-      font.weight: root.fontWeight
     }
 
     Repeater {

@@ -3,6 +3,7 @@ import Quickshell.Networking
 import QtQuick
 import QtQuick.Layouts
 import "../config"
+import "common"
 
 // Network status from NetworkManager (wifi signal + SSID, or wired); click opens a TUI
 Item {
@@ -10,10 +11,6 @@ Item {
 
     // --- Typography (defaults from Theme, per-component overrides in Theme.overrides.wifi) ---
     readonly property var themeOverrides: Theme.overrides.wifi ?? ({})
-    property string fontFamily: themeOverrides.fontFamily ?? Theme.font.family
-    property int fontSize: themeOverrides.fontSize ?? Theme.font.size
-    property int fontWeight: themeOverrides.fontWeight ?? Theme.font.weight
-    property int iconSize: themeOverrides.iconSize ?? Theme.icon.size
 
     property color connectedColor: themeOverrides.connectedColor ?? Theme.foreground
     property color disconnectedColor: themeOverrides.disconnectedColor ?? Theme.red
@@ -106,21 +103,17 @@ Item {
     Repeater {
         id: iconProbe
         model: root.allIcons
-        Text {
+        BarIcon {
+            overrides: root.themeOverrides
             visible: false
             text: modelData
-            font.family: root.fontFamily
-            font.pixelSize: root.iconSize
-            font.weight: root.fontWeight
         }
     }
 
     TextMetrics {
         id: labelMetrics
         text: root.labelWidthText
-        font.family: root.fontFamily
-        font.pixelSize: root.fontSize
-        font.weight: root.fontWeight
+        font: labelText.font
     }
 
     RowLayout {
@@ -128,26 +121,22 @@ Item {
         anchors.fill: parent
         spacing: root.spacingAmount
 
-        Text {
+        BarIcon {
+            overrides: root.themeOverrides
             Layout.preferredWidth: root.iconWidth
             horizontalAlignment: Text.AlignHCenter
             text: root.icon
             color: root.statusColor
-            font.family: root.fontFamily
-            font.pixelSize: root.iconSize
-            font.weight: root.fontWeight
         }
 
-        Text {
+        BarText {
             id: labelText
+            overrides: root.themeOverrides
             visible: root.showName
             Layout.preferredWidth: Math.ceil(labelMetrics.advanceWidth)
             elide: Text.ElideRight
             text: root.label
             color: root.statusColor
-            font.family: root.fontFamily
-            font.pixelSize: root.fontSize
-            font.weight: root.fontWeight
         }
     }
 
@@ -179,14 +168,12 @@ Item {
             border.width: root.tooltipBorderWidth
             radius: root.tooltipRadius
 
-            Text {
+            BarText {
                 id: tooltipText
+                overrides: root.themeOverrides
                 anchors.centerIn: parent
                 text: root.label
                 color: root.tooltipTextColor
-                font.family: root.fontFamily
-                font.pixelSize: root.fontSize
-                font.weight: root.fontWeight
             }
         }
     }

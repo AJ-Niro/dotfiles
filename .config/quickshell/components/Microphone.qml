@@ -3,17 +3,16 @@ import Quickshell.Io
 import Quickshell.Services.Pipewire
 import QtQuick
 import "../config"
+import "common"
 
 // Default Pipewire source (mic): internal vs external (jack, USB, Bluetooth)
 // Left click toggles mute, right click opens the mixer
-Text {
+BarIcon {
     id: root
 
     // --- Typography (defaults from Theme, per-component overrides in Theme.overrides.microphone) ---
     readonly property var themeOverrides: Theme.overrides.microphone ?? ({})
-    property string fontFamily: themeOverrides.fontFamily ?? Theme.font.family
-    property int fontWeight: themeOverrides.fontWeight ?? Theme.font.weight
-    property int iconSize: themeOverrides.iconSize ?? Theme.icon.size
+    overrides: root.themeOverrides
 
     property color activeColor: themeOverrides.activeColor ?? Theme.foreground
     property color mutedColor: themeOverrides.mutedColor ?? Theme.red
@@ -99,9 +98,6 @@ Text {
         ? (root.muted ? root.externalMutedIcon : root.externalIcon)
         : (root.muted ? root.internalMutedIcon : root.internalIcon)
     color: !root.available ? root.unavailableColor : (root.muted ? root.mutedColor : root.activeColor)
-    font.family: root.fontFamily
-    font.pixelSize: root.iconSize
-    font.weight: root.fontWeight
 
     MouseArea {
         anchors.fill: parent

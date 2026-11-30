@@ -2,16 +2,15 @@ import Quickshell
 import Quickshell.Bluetooth as Bt // aliased: this file is also named Bluetooth
 import QtQuick
 import "../config"
+import "common"
 
 // Bluetooth adapter state (icon only, no device names); click opens bluetui
-Text {
+BarIcon {
     id: root
 
     // --- Typography (defaults from Theme, per-component overrides in Theme.overrides.bluetooth) ---
     readonly property var themeOverrides: Theme.overrides.bluetooth ?? ({})
-    property string fontFamily: themeOverrides.fontFamily ?? Theme.font.family
-    property int fontWeight: themeOverrides.fontWeight ?? Theme.font.weight
-    property int iconSize: themeOverrides.iconSize ?? Theme.icon.size
+    overrides: root.themeOverrides
 
     property color onColor: themeOverrides.onColor ?? Theme.foreground
     property color connectedColor: themeOverrides.connectedColor ?? Theme.blue
@@ -34,9 +33,6 @@ Text {
         : root.powered ? root.onColor
         : root.blocked ? root.blockedColor
         : root.offColor
-    font.family: root.fontFamily
-    font.pixelSize: root.iconSize
-    font.weight: root.fontWeight
 
     MouseArea {
         anchors.fill: parent

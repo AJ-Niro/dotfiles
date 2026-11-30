@@ -3,6 +3,7 @@ import Quickshell.Hyprland
 import QtQuick
 import QtQuick.Layouts
 import "../config"
+import "common"
 
 // Date + time; click opens a month calendar below it
 Item {
@@ -10,9 +11,6 @@ Item {
 
     // --- Typography (defaults from Theme, per-component overrides in Theme.overrides.dateTime) ---
     readonly property var themeOverrides: Theme.overrides.dateTime ?? ({})
-    property string fontFamily: themeOverrides.fontFamily ?? Theme.font.family
-    property int fontSize: themeOverrides.fontSize ?? Theme.font.size
-    property int fontWeight: themeOverrides.fontWeight ?? Theme.font.weight
 
     property string timeFormat: Config.dateTime.timeFormat
     property string dateFormat: Config.dateTime.dateFormat
@@ -71,22 +69,18 @@ Item {
             visible: root.showDate
             spacing: root.iconSpacing
 
-            Text {
+            BarText {
+                overrides: root.themeOverrides
                 visible: root.showIcons
                 text: root.calendarIcon
                 color: calendar.visible ? root.openColor : root.iconColor
-                font.family: root.fontFamily
-                font.pixelSize: root.fontSize
-                font.weight: root.fontWeight
                 Layout.alignment: Qt.AlignVCenter
             }
 
-            Text {
+            BarText {
+                overrides: root.themeOverrides
                 text: Qt.formatDateTime(clock.date, root.dateFormat)
                 color: calendar.visible ? root.openColor : root.textColor
-                font.family: root.fontFamily
-                font.pixelSize: root.fontSize
-                font.weight: root.fontWeight
                 Layout.alignment: Qt.AlignVCenter
             }
         }
@@ -94,22 +88,18 @@ Item {
         RowLayout {
             spacing: root.iconSpacing
 
-            Text {
+            BarText {
+                overrides: root.themeOverrides
                 visible: root.showIcons
                 text: root.clockIcon
                 color: root.iconColor
-                font.family: root.fontFamily
-                font.pixelSize: root.fontSize
-                font.weight: root.fontWeight
                 Layout.alignment: Qt.AlignVCenter
             }
 
-            Text {
+            BarText {
+                overrides: root.themeOverrides
                 text: Qt.formatDateTime(clock.date, root.timeFormat)
                 color: root.textColor
-                font.family: root.fontFamily
-                font.pixelSize: root.fontSize
-                font.weight: root.fontWeight
                 Layout.alignment: Qt.AlignVCenter
             }
         }
@@ -223,16 +213,15 @@ Item {
 
                     Repeater {
                         model: ["prev", "title", "next"]
-                        Text {
+                        BarText {
                             required property string modelData
+                            overrides: root.themeOverrides
                             Layout.fillWidth: modelData === "title"
                             horizontalAlignment: Text.AlignHCenter
                             text: modelData === "prev" ? root.calendarPrevIcon
                                 : modelData === "next" ? root.calendarNextIcon
                                 : Qt.formatDate(calendar.shownMonth, root.calendarHeaderFormat)
                             color: headerMouse.containsMouse ? root.openColor : root.calendarHeaderColor
-                            font.family: root.fontFamily
-                            font.pixelSize: root.fontSize
                             font.weight: Font.Bold
 
                             MouseArea {
@@ -258,16 +247,14 @@ Item {
                     // Weekday names
                     Repeater {
                         model: 7
-                        Text {
+                        BarText {
                             required property int index
+                            overrides: root.themeOverrides
                             Layout.preferredWidth: root.calendarCellSize
                             horizontalAlignment: Text.AlignHCenter
                             // Locale.dayName: 0 = Sunday
                             text: Qt.locale().dayName((root.calendarFirstDayOfWeek + index) % 7, Locale.ShortFormat)
                             color: root.calendarWeekdayColor
-                            font.family: root.fontFamily
-                            font.pixelSize: root.fontSize
-                            font.weight: root.fontWeight
                         }
                     }
 
@@ -287,15 +274,14 @@ Item {
                                 : cellMouse.containsMouse ? root.calendarHoverBackground
                                 : "transparent"
 
-                            Text {
+                            BarText {
+                                overrides: root.themeOverrides
                                 anchors.centerIn: parent
                                 text: cell.modelData.getDate()
                                 color: cell.isToday ? root.calendarTodayColor
                                     : cell.inMonth ? root.calendarDayColor
                                     : root.calendarOtherMonthColor
-                                font.family: root.fontFamily
-                                font.pixelSize: root.fontSize
-                                font.weight: cell.isToday ? Font.Bold : root.fontWeight
+                                font.weight: cell.isToday ? Font.Bold : defaultWeight
                             }
 
                             MouseArea {

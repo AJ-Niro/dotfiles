@@ -3,6 +3,7 @@ import Quickshell.Io
 import QtQuick
 import QtQuick.Layouts
 import "../config"
+import "common"
 
 // CPU temperature from hwmon; click opens btop
 Item {
@@ -10,10 +11,6 @@ Item {
 
     // --- Typography (defaults from Theme, per-component overrides in Theme.overrides.cpuTemp) ---
     readonly property var themeOverrides: Theme.overrides.cpuTemp ?? ({})
-    property string fontFamily: themeOverrides.fontFamily ?? Theme.font.family
-    property int fontSize: themeOverrides.fontSize ?? Theme.font.size
-    property int fontWeight: themeOverrides.fontWeight ?? Theme.font.weight
-    property int iconSize: themeOverrides.iconSize ?? Theme.icon.size
 
     property color normalColor: themeOverrides.normalColor ?? Theme.foreground
     property color warmColor: themeOverrides.warmColor ?? Theme.yellow
@@ -66,20 +63,16 @@ Item {
         anchors.fill: parent
         spacing: root.spacingAmount
 
-        Text {
+        BarIcon {
+            overrides: root.themeOverrides
             text: root.icon
             color: root.tempColor()
-            font.family: root.fontFamily
-            font.pixelSize: root.iconSize
-            font.weight: root.fontWeight
         }
 
-        Text {
+        BarText {
+            overrides: root.themeOverrides
             text: root.temperature < 0 ? "--°C" : root.temperature + "°C"
             color: root.tempColor()
-            font.family: root.fontFamily
-            font.pixelSize: root.fontSize
-            font.weight: root.fontWeight
         }
     }
 

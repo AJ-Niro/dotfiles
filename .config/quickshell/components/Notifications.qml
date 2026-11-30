@@ -3,6 +3,7 @@ import Quickshell.Io
 import QtQuick
 import QtQuick.Layouts
 import "../config"
+import "common"
 
 // swaync status (count, do-not-disturb, panel open)
 // Left click toggles the panel, right click toggles DND, middle click clears all
@@ -11,10 +12,6 @@ Item {
 
     // --- Typography (defaults from Theme, per-component overrides in Theme.overrides.notifications) ---
     readonly property var themeOverrides: Theme.overrides.notifications ?? ({})
-    property string fontFamily: themeOverrides.fontFamily ?? Theme.font.family
-    property int fontSize: themeOverrides.fontSize ?? Theme.font.size
-    property int fontWeight: themeOverrides.fontWeight ?? Theme.font.weight
-    property int iconSize: themeOverrides.iconSize ?? Theme.icon.size
 
     property color normalColor: themeOverrides.normalColor ?? Theme.foreground
     property color unreadColor: themeOverrides.unreadColor ?? Theme.yellow
@@ -76,21 +73,17 @@ Item {
         anchors.fill: parent
         spacing: root.spacingAmount
 
-        Text {
+        BarIcon {
+            overrides: root.themeOverrides
             text: root.currentIcon
             color: root.currentColor
-            font.family: root.fontFamily
-            font.pixelSize: root.iconSize
-            font.weight: root.fontWeight
         }
 
-        Text {
+        BarText {
+            overrides: root.themeOverrides
             visible: root.showCount && root.count > 0
             text: root.count
             color: root.currentColor
-            font.family: root.fontFamily
-            font.pixelSize: root.fontSize
-            font.weight: root.fontWeight
         }
     }
 
