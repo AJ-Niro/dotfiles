@@ -22,6 +22,9 @@ Item {
     property int criticalThreshold: Config.battery.criticalThreshold
 
     property bool showPercentage: Config.battery.showPercentage
+    property var levelIcons: Config.battery.levelIcons
+    property string chargingIcon: Config.battery.chargingIcon
+    property string fullIcon: Config.battery.fullIcon
 
     implicitWidth: row.implicitWidth
     implicitHeight: row.implicitHeight
@@ -41,17 +44,11 @@ Item {
         return Battery.Status.Normal
     }
 
+    // percentage -> levelIcons index, each icon covering an equal share
     readonly property string levelIcon: {
-        if (percentage <= 10) return "󰁺"
-        if (percentage <= 20) return "󰁻"
-        if (percentage <= 30) return "󰁼"
-        if (percentage <= 40) return "󰁽"
-        if (percentage <= 50) return "󰁾"
-        if (percentage <= 60) return "󰁿"
-        if (percentage <= 70) return "󰂀"
-        if (percentage <= 80) return "󰂁"
-        if (percentage <= 90) return "󰂂"
-        return "󰁹"
+        const levels = root.levelIcons.length
+        const index = Math.ceil(percentage * levels / 100) - 1
+        return root.levelIcons[Math.max(0, Math.min(levels - 1, index))]
     }
 
     // Status -> { icon, color }
@@ -59,8 +56,8 @@ Item {
         [Battery.Status.Normal]: { icon: root.levelIcon, color: root.normalColor },
         [Battery.Status.Low]: { icon: root.levelIcon, color: root.lowColor },
         [Battery.Status.Critical]: { icon: root.levelIcon, color: root.criticalColor },
-        [Battery.Status.Charging]: { icon: "󰂄", color: root.chargingColor },
-        [Battery.Status.Full]: { icon: "󰁹", color: root.chargingColor }
+        [Battery.Status.Charging]: { icon: root.chargingIcon, color: root.chargingColor },
+        [Battery.Status.Full]: { icon: root.fullIcon, color: root.chargingColor }
     })
     readonly property var style: statusStyles[status]
 

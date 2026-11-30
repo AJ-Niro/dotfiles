@@ -1,10 +1,11 @@
 import Quickshell
 import Quickshell.Io
 import QtQuick
+import "../config"
 
 OSD {
     id: root
-    icon: "󰃞"
+    icon: Config.osd.brightness.icon
 
     // --- Internal state ---
     property string deviceName: ""

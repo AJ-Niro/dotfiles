@@ -104,6 +104,10 @@ QtObject {
     readonly property int lowThreshold: 30
     readonly property int criticalThreshold: 20
     readonly property bool showPercentage: true
+    // Emptiest -> fullest, each covering an equal share of 0-100%
+    readonly property var levelIcons: ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+    readonly property string chargingIcon: "󰂄"
+    readonly property string fullIcon: "󰁹"
   }
 
   readonly property QtObject dateTime: QtObject {
@@ -156,5 +160,16 @@ QtObject {
     readonly property int bottomMargin: 40
     readonly property int borderWidth: 1
     readonly property int animationDuration: 120
+
+    readonly property QtObject volume: QtObject {
+      readonly property string mutedIcon: "󰝟"
+      readonly property string zeroIcon: "󰕿"
+      readonly property string lowIcon: "󰖀"   // 1-49%
+      readonly property string highIcon: "󰕾"  // 50%+
+    }
+
+    readonly property QtObject brightness: QtObject {
+      readonly property string icon: "󰃞"
+    }
   }
 }
