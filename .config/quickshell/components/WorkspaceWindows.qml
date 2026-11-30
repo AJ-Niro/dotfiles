@@ -17,11 +17,6 @@ RowLayout {
     property int itemSpacing: Config.workspaceWindows.itemSpacing
     property int maxTitleLength: Config.workspaceWindows.maxTitleLength
     property int itemExtraHeight: Config.workspaceWindows.itemExtraHeight
-    property int tooltipPaddingH: Config.tooltip.paddingH
-    property int tooltipPaddingV: Config.tooltip.paddingV
-    property int tooltipBorderWidth: Config.tooltip.borderWidth
-    property int tooltipRadius: Config.tooltip.radius
-    property int tooltipOffset: Config.tooltip.offset
 
     property color focusedUnderlineColor: themeOverrides.focusedUnderlineColor ?? Theme.blue
     property int focusedUnderlineHeight: Config.workspaceWindows.focusedUnderlineHeight
@@ -29,10 +24,7 @@ RowLayout {
     property real focusedUnderlineGap: Config.workspaceWindows.focusedUnderlineGap
     property string emptyText: Config.workspaceWindows.emptyText
     property real emptyTextOpacity: Config.workspaceWindows.emptyTextOpacity
-
-    property color tooltipBackground: themeOverrides.tooltipBackground ?? Theme.background
-    property color tooltipTextColor: themeOverrides.tooltipTextColor ?? Theme.foreground
-    property color tooltipBorderColor: themeOverrides.tooltipBorderColor ?? Theme.foreground
+    property color emptyTextColor: themeOverrides.emptyTextColor ?? Theme.foreground
 
     spacing: root.itemSpacing
 
@@ -116,7 +108,6 @@ RowLayout {
         delegate: Item {
             id: windowItem
             required property var modelData
-            property bool hovered: false
 
             implicitWidth: root.iconSize
             implicitHeight: root.iconSize + root.focusedUnderlineHeight + root.itemExtraHeight
@@ -148,62 +139,26 @@ RowLayout {
                 hoverEnabled: true
                 z: 1000
                 onEntered: {
-                    windowItem.hovered = true
-                    tooltipWindow.hoveredItem = windowItem
-                    tooltipWindow.titleText = root.truncateTitle(windowItem.modelData.title)
-                    tooltipWindow.visible = true
+                    tooltip.target = windowItem
+                    tooltip.text = root.truncateTitle(windowItem.modelData.title)
+                    tooltip.shown = true
                 }
-                onExited: {
-                    windowItem.hovered = false
-                    tooltipWindow.visible = false
-                }
+                onExited: tooltip.shown = false
                 onClicked: root.focusWindow(windowItem.modelData)
             }
-}
+        }
     }
 
-    // --- Floating tooltip window ---
-    PopupWindow {
-        id: tooltipWindow
-        visible: false
-        color: "transparent"
-
-        property var hoveredItem: null
-        property string titleText: ""
-
-        anchor.window: hoveredItem ? hoveredItem.QsWindow.window : null
-        anchor.rect.x: hoveredItem
-            ? hoveredItem.mapToItem(hoveredItem.QsWindow.window.contentItem, 0, 0).x
-            : 0
-        anchor.rect.y: hoveredItem
-            ? hoveredItem.mapToItem(hoveredItem.QsWindow.window.contentItem, 0, hoveredItem.height + root.tooltipOffset).y
-            : 0
-
-        implicitWidth: tooltipText.implicitWidth + root.tooltipPaddingH * 2
-        implicitHeight: tooltipText.implicitHeight + root.tooltipPaddingV * 2
-
-        Rectangle {
-            anchors.fill: parent
-            color: root.tooltipBackground
-            border.color: root.tooltipBorderColor
-            border.width: root.tooltipBorderWidth
-            radius: root.tooltipRadius
-
-            BarText {
-                id: tooltipText
-                overrides: root.themeOverrides
-                anchors.centerIn: parent
-                text: tooltipWindow.titleText
-                color: root.tooltipTextColor
-            }
-        }
+    Tooltip {
+        id: tooltip
+        overrides: root.themeOverrides
     }
 
     BarText {
         overrides: root.themeOverrides
         visible: root.windows.length === 0
         text: root.emptyText
-        color: root.tooltipTextColor
+        color: root.emptyTextColor
         opacity: root.emptyTextOpacity
     }
 }

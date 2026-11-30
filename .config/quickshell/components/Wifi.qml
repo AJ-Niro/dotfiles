@@ -15,15 +15,6 @@ Item {
     property color connectedColor: themeOverrides.connectedColor ?? Theme.foreground
     property color disconnectedColor: themeOverrides.disconnectedColor ?? Theme.red
     property color offColor: themeOverrides.offColor ?? Theme.gray
-    property color tooltipBackground: themeOverrides.tooltipBackground ?? Theme.background
-    property color tooltipTextColor: themeOverrides.tooltipTextColor ?? Theme.foreground
-    property color tooltipBorderColor: themeOverrides.tooltipBorderColor ?? Theme.foreground
-
-    property int tooltipPaddingH: Config.tooltip.paddingH
-    property int tooltipPaddingV: Config.tooltip.paddingV
-    property int tooltipBorderWidth: Config.tooltip.borderWidth
-    property int tooltipRadius: Config.tooltip.radius
-    property int tooltipOffset: Config.tooltip.offset
 
     property bool showName: Config.wifi.showName
     property string labelWidthText: Config.wifi.labelWidthText
@@ -149,32 +140,10 @@ Item {
     }
 
     // --- Tooltip with the full name, only when the label is cut ---
-    PopupWindow {
-        id: tooltipWindow
-        visible: mouseArea.containsMouse && labelText.visible && labelText.truncated
-        color: "transparent"
-
-        anchor.window: root.QsWindow.window
-        anchor.rect.x: root.mapToItem(root.QsWindow.window.contentItem, 0, 0).x
-        anchor.rect.y: root.mapToItem(root.QsWindow.window.contentItem, 0, root.height + root.tooltipOffset).y
-
-        implicitWidth: tooltipText.implicitWidth + root.tooltipPaddingH * 2
-        implicitHeight: tooltipText.implicitHeight + root.tooltipPaddingV * 2
-
-        Rectangle {
-            anchors.fill: parent
-            color: root.tooltipBackground
-            border.color: root.tooltipBorderColor
-            border.width: root.tooltipBorderWidth
-            radius: root.tooltipRadius
-
-            BarText {
-                id: tooltipText
-                overrides: root.themeOverrides
-                anchors.centerIn: parent
-                text: root.label
-                color: root.tooltipTextColor
-            }
-        }
+    Tooltip {
+        target: root
+        text: root.label
+        shown: mouseArea.containsMouse && labelText.visible && labelText.truncated
+        overrides: root.themeOverrides
     }
 }

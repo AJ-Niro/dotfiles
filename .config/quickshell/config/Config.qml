@@ -15,7 +15,7 @@ QtObject {
     readonly property int sectionsSpacing: Theme.scaled(12)
   }
 
-  // Shared by the SystemTray, WorkspaceWindows and Wifi hover tooltips
+  // components/common/Tooltip.qml (SystemTray, WorkspaceWindows and Wifi hovers)
   readonly property QtObject tooltip: QtObject {
     readonly property int paddingH: Theme.scaled(8)   // per side
     readonly property int paddingV: Theme.scaled(6)   // per side

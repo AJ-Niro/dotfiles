@@ -13,15 +13,6 @@ RowLayout {
     property int iconSize: themeOverrides.iconSize ?? Theme.icon.size
 
     property int itemSpacing: Config.systemTray.itemSpacing
-    property int tooltipPaddingH: Config.tooltip.paddingH
-    property int tooltipPaddingV: Config.tooltip.paddingV
-    property int tooltipBorderWidth: Config.tooltip.borderWidth
-    property int tooltipRadius: Config.tooltip.radius
-    property int tooltipOffset: Config.tooltip.offset
-
-    property color tooltipBackground: themeOverrides.tooltipBackground ?? Theme.background
-    property color tooltipTextColor: themeOverrides.tooltipTextColor ?? Theme.foreground
-    property color tooltipBorderColor: themeOverrides.tooltipBorderColor ?? Theme.foreground
 
     // Match against each item's id/title — case-insensitive substring match
     property var blacklist: Config.systemTray.blacklist
@@ -56,51 +47,17 @@ RowLayout {
                 hoverEnabled: true
                 onClicked: trayItem.modelData.activate()
                 onEntered: {
-                    tooltipWindow.hoveredItem = trayItem
-                    tooltipWindow.titleText = trayItem.modelData.tooltipTitle || trayItem.modelData.title || ""
-                    tooltipWindow.visible = tooltipWindow.titleText.length > 0
+                    tooltip.target = trayItem
+                    tooltip.text = trayItem.modelData.tooltipTitle || trayItem.modelData.title || ""
+                    tooltip.shown = true
                 }
-                onExited: {
-                    tooltipWindow.visible = false
-                }
+                onExited: tooltip.shown = false
             }
         }
     }
 
-    // --- Floating tooltip window ---
-    PopupWindow {
-        id: tooltipWindow
-        visible: false
-        color: "transparent"
-
-        property var hoveredItem: null
-        property string titleText: ""
-
-        anchor.window: hoveredItem ? hoveredItem.QsWindow.window : null
-        anchor.rect.x: hoveredItem
-            ? hoveredItem.mapToItem(hoveredItem.QsWindow.window.contentItem, 0, 0).x
-            : 0
-        anchor.rect.y: hoveredItem
-            ? hoveredItem.mapToItem(hoveredItem.QsWindow.window.contentItem, 0, hoveredItem.height + root.tooltipOffset).y
-            : 0
-
-        implicitWidth: tooltipText.implicitWidth + root.tooltipPaddingH * 2
-        implicitHeight: tooltipText.implicitHeight + root.tooltipPaddingV * 2
-
-        Rectangle {
-            anchors.fill: parent
-            color: root.tooltipBackground
-            border.color: root.tooltipBorderColor
-            border.width: root.tooltipBorderWidth
-            radius: root.tooltipRadius
-
-            BarText {
-                id: tooltipText
-                overrides: root.themeOverrides
-                anchors.centerIn: parent
-                text: tooltipWindow.titleText
-                color: root.tooltipTextColor
-            }
-        }
+    Tooltip {
+        id: tooltip
+        overrides: root.themeOverrides
     }
 }
