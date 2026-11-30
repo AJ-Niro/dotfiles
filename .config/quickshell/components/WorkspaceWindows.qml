@@ -42,8 +42,21 @@ RowLayout {
     property var windows: Hyprland.toplevels.values.filter(
         t => t.workspace && t.workspace.id === root.currentWorkspaceId
     )
+    // appId -> icon name; apps without a .desktop icon are cached as their appId
     property var desktopIconCache: ({})
+    // appIds with a lookup in flight (plain object: not bound, no change signals)
     property var pendingLookups: ({})
+
+    // Prints the Icon= of the .desktop file for appId ($1): matched by filename
+    // first, then by StartupWMClass. appId is passed as an argument, never
+    // interpolated into the script.
+    readonly property string iconLookupScript: [
+        'app="$1"',
+        'dirs=(/usr/share/applications "$HOME/.local/share/applications")',
+        'f=$(find "${dirs[@]}" -iname "$app.desktop" 2>/dev/null | head -n1)',
+        '[ -z "$f" ] && f=$(grep -rilxF -e "StartupWMClass=$app" "${dirs[@]}" 2>/dev/null | head -n1)',
+        '[ -n "$f" ] && grep -m1 "^Icon=" "$f" | cut -d= -f2'
+    ].join("\n")
 
     function isFocused(win) {
         return Hyprland.activeToplevel && win.address === Hyprland.activeToplevel.address
@@ -62,39 +75,39 @@ RowLayout {
     function iconFor(win) {
         const appId = win.wayland?.appId ?? ""
         if (!appId) return ""
-        if (root.desktopIconCache[appId]) return root.desktopIconCache[appId]
-        if (!root.pendingLookups[appId]) {
-            root.pendingLookups[appId] = true
-            root.resolveFromDesktopFile(appId)
-        }
+        if (appId in root.desktopIconCache) return root.desktopIconCache[appId]
+        root.lookUpIcon(appId)
         return appId
     }
 
-    function resolveFromDesktopFile(appId) {
-        const dirs = "/usr/share/applications ~/.local/share/applications"
-
-        const findByFilename = `f=$(find ${dirs} -iname "${appId}.desktop" 2>/dev/null | head -n1)`
-        const findByContent = `[ -z "$f" ] && f=$(grep -ril "StartupWMClass=.*${appId}" ${dirs} 2>/dev/null | head -n1)`
-        const extractIcon = `[ -n "$f" ] && grep -m1 "^Icon=" "$f" | cut -d= -f2`
-
-        const script = `${findByFilename}\n${findByContent}\n${extractIcon}`
-
-        lookupProcess.pendingAppId = appId
-        lookupProcess.command = ["bash", "-c", script]
-        lookupProcess.running = true
+    // One Process per appId, so concurrent lookups can't overwrite each other
+    function lookUpIcon(appId) {
+        if (root.pendingLookups[appId]) return
+        root.pendingLookups[appId] = true
+        const lookup = iconLookup.createObject(root, { appId: appId })
+        lookup.running = true
     }
 
-    Process {
-        id: lookupProcess
-        property string pendingAppId: ""
-        stdout: SplitParser {
-            onRead: data => {
-                const iconName = data.trim()
-                const appId = lookupProcess.pendingAppId
-                if (iconName.length > 0) {
-                    let cache = root.desktopIconCache
-                    cache[appId] = iconName
-                    root.desktopIconCache = Object.assign({}, cache)
+    function cacheIcon(appId, iconName) {
+        delete root.pendingLookups[appId]
+        // Reassign (not mutate) so bindings reading the cache re-evaluate
+        root.desktopIconCache = Object.assign({}, root.desktopIconCache, {
+            [appId]: iconName || appId
+        })
+    }
+
+    Component {
+        id: iconLookup
+
+        Process {
+            id: lookup
+            required property string appId
+
+            command: ["bash", "-c", root.iconLookupScript, "bash", lookup.appId]
+            stdout: StdioCollector {
+                onStreamFinished: {
+                    root.cacheIcon(lookup.appId, text.split("\n")[0].trim())
+                    lookup.destroy()
                 }
             }
         }
