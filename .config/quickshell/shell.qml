@@ -4,13 +4,7 @@ import "./components"
 import "./widgets"
 
 Scope {
-  Bar {
-    id: bar
-  }
-  BrightnessOSD {
-    anchorWindow: bar
-  }
-  VolumeOSD {
-    anchorWindow: bar
-  }
+  Bar {}
+  BrightnessOSD {}
+  VolumeOSD {}
 }

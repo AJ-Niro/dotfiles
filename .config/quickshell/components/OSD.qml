@@ -1,12 +1,15 @@
 import Quickshell
+import Quickshell.Wayland
 import QtQuick
 import QtQuick.Layouts
 import "../config"
 import "common"
 
-PopupWindow {
+// Its own layer-shell surface on the overlay layer, so it shows above
+// fullscreen windows (a popup of the bar would be hidden with the bar).
+// Bottom-centered, click-through and never takes keyboard focus.
+PanelWindow {
     id: root
-    required property var anchorWindow
 
     // --- Typography (defaults from Theme, per-component overrides in Theme.overrides.osd) ---
     readonly property var themeOverrides: Theme.overrides.osd ?? ({})
@@ -35,9 +38,15 @@ PopupWindow {
     visible: false
     color: "transparent"
 
-    anchor.window: anchorWindow
-    anchor.rect.x: anchorWindow ? (anchorWindow.screen.width - implicitWidth) / 2 : 0
-    anchor.rect.y: anchorWindow ? anchorWindow.screen.height - implicitHeight - root.bottomMargin : 0
+    WlrLayershell.layer: WlrLayer.Overlay
+    WlrLayershell.namespace: "quickshell-osd"
+    WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+    exclusionMode: ExclusionMode.Ignore // don't push windows away
+    mask: Region {}                     // empty input region: clicks pass through
+
+    // Anchored to the bottom edge only, so the compositor centers it horizontally
+    anchors.bottom: true
+    margins.bottom: root.bottomMargin
 
     implicitWidth: content.implicitWidth + paddingH * 2
     implicitHeight: content.implicitHeight + paddingV * 2
