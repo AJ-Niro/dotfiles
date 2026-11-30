@@ -119,16 +119,18 @@ QtObject {
     readonly property int iconSpacing: Theme.scaled(5)
 
     // Calendar popup (click the date/time)
-    readonly property int calendarFirstDayOfWeek: 1 // 1 = Monday ... 7 = Sunday
-    readonly property string calendarHeaderFormat: "MMMM yyyy"
-    readonly property string calendarPrevIcon: "󰅁"
-    readonly property string calendarNextIcon: "󰅂"
-    readonly property int calendarCellSize: Theme.scaled(32)
-    readonly property int calendarCellSpacing: Theme.scaled(4)
-    readonly property int calendarPadding: Theme.scaled(12)
-    readonly property int calendarBorderWidth: 1
-    readonly property int calendarRadius: 6
-    readonly property int calendarOffset: 6 // gap below the bar
+    readonly property QtObject calendar: QtObject {
+      readonly property int firstDayOfWeek: 7 // 1 = Monday ... 7 = Sunday
+      readonly property string headerFormat: "MMMM yyyy"
+      readonly property string prevIcon: "󰅁"
+      readonly property string nextIcon: "󰅂"
+      readonly property int cellSize: Theme.scaled(32)
+      readonly property int cellSpacing: Theme.scaled(4)
+      readonly property int padding: Theme.scaled(12)
+      readonly property int borderWidth: 1
+      readonly property int radius: 6
+      readonly property int offset: 6 // gap below the bar
+    }
   }
 
   // swaync status; left click panel, right click DND, middle click clear all

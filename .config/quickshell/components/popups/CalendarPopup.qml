@@ -29,16 +29,16 @@ SnappedPopup {
     property color hoverBackground: overrides.calendarHoverBackground ?? Theme.background_alt
 
     // --- Layout and behavior ---
-    property int firstDayOfWeek: Config.dateTime.calendarFirstDayOfWeek // 1 = Monday ... 7 = Sunday
-    property string headerFormat: Config.dateTime.calendarHeaderFormat
-    property string prevIcon: Config.dateTime.calendarPrevIcon
-    property string nextIcon: Config.dateTime.calendarNextIcon
-    property int cellSize: Config.dateTime.calendarCellSize
-    property int cellSpacing: Config.dateTime.calendarCellSpacing
-    property int padding: Config.dateTime.calendarPadding
-    property int borderWidth: Config.dateTime.calendarBorderWidth
-    property int radius: Config.dateTime.calendarRadius
-    property int offset: Config.dateTime.calendarOffset // gap below the bar
+    property int firstDayOfWeek: Config.dateTime.calendar.firstDayOfWeek // 1 = Monday ... 7 = Sunday
+    property string headerFormat: Config.dateTime.calendar.headerFormat
+    property string prevIcon: Config.dateTime.calendar.prevIcon
+    property string nextIcon: Config.dateTime.calendar.nextIcon
+    property int cellSize: Config.dateTime.calendar.cellSize
+    property int cellSpacing: Config.dateTime.calendar.cellSpacing
+    property int padding: Config.dateTime.calendar.padding
+    property int borderWidth: Config.dateTime.calendar.borderWidth
+    property int radius: Config.dateTime.calendar.radius
+    property int offset: Config.dateTime.calendar.offset // gap below the bar
 
     // --- State ---
     // Shown month (any day inside it)
