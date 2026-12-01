@@ -3,6 +3,7 @@ import Quickshell.Io
 import QtQuick
 import "../config"
 
+// Shows the display brightness OSD; click-through, no mouse actions.
 OSD {
     id: root
     icon: Config.osd.brightness.icon
@@ -27,28 +28,23 @@ OSD {
 
     Process {
         id: findBacklightDevice
-        command: ["bash", "-c", "ls /sys/class/backlight | head -n1"]
+        command: ["sh", "-c",
+            "for device in /sys/class/backlight/*; do " +
+            "[ -e \"$device\" ] || break; " +
+            "printf '%s\\n' \"${device##*/}\"; break; done"]
         running: true
         stdout: StdioCollector {
             onStreamFinished: root.deviceName = text.trim()
         }
     }
 
-    Process {
-        id: readMaxBrightness
-        command: root.deviceName
-            ? ["cat", `/sys/class/backlight/${root.deviceName}/max_brightness`]
-            : []
-        stdout: StdioCollector {
-            onStreamFinished: {
-                const value = parseInt(text)
-                if (!isNaN(value)) root.maxBrightness = value
-            }
+    FileView {
+        id: maxBrightnessFile
+        path: root.deviceName ? `/sys/class/backlight/${root.deviceName}/max_brightness` : ""
+        onLoaded: {
+            const value = parseInt(text())
+            if (!isNaN(value)) root.maxBrightness = value
         }
-    }
-
-    onDeviceNameChanged: {
-        if (deviceName) readMaxBrightness.running = true
     }
 
     // --- Live brightness watcher (reactive, no polling) ---
