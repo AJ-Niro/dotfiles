@@ -31,6 +31,7 @@ Item {
     implicitHeight: row.implicitHeight
 
     property int currentWorkspaceId: Hyprland.focusedWorkspace?.id ?? -1
+    readonly property string focusedAddress: Hyprland.activeToplevel?.address ?? ""
     property var windows: Hyprland.toplevels.values.filter(
         t => t.workspace && t.workspace.id === root.currentWorkspaceId
     )
@@ -49,10 +50,6 @@ Item {
         '[ -z "$f" ] && f=$(grep -rilxF -e "StartupWMClass=$app" "${dirs[@]}" 2>/dev/null | head -n1)',
         '[ -n "$f" ] && grep -m1 "^Icon=" "$f" | cut -d= -f2'
     ].join("\n")
-
-    function isFocused(win) {
-        return Hyprland.activeToplevel && win.address === Hyprland.activeToplevel.address
-    }
 
     function truncateTitle(title) {
         if (!title) return ""
@@ -115,6 +112,7 @@ Item {
             delegate: Item {
                 id: windowItem
                 required property var modelData
+                readonly property bool focused: windowItem.modelData.address === root.focusedAddress
 
                 implicitWidth: root.iconSize
                 implicitHeight: root.iconSize + root.focusedUnderlineHeight + root.itemExtraHeight
@@ -129,7 +127,7 @@ Item {
                 }
 
                 Rectangle {
-                    visible: root.isFocused(windowItem.modelData)
+                    visible: windowItem.focused
                     color: root.focusedUnderlineColor
                     radius: height / 2
 

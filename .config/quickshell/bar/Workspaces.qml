@@ -35,6 +35,7 @@ Item {
     implicitHeight: row.implicitHeight
 
     component WorkspaceCircle: Rectangle {
+      id: circle
       property int wsIndex
 
       property bool isActive: Hyprland.focusedWorkspace?.id === (wsIndex + 1)
@@ -44,36 +45,33 @@ Item {
       property bool hasWindows: windowsInWs.length > 0
       property bool hasNotification: windowsInWs.some(t => t.urgent === true)
 
-      function dotColor() {
+      readonly property color dotColor: {
           if (hasNotification) return root.notificationColor
           if (isActive || hasWindows) return root.accentColor
           return root.background
       }
 
-      function dotSize() {
+      readonly property int dotSize: {
           if (isActive) return root.activeDotSize
           if (hasWindows) return root.hasWindowsDotSize
           return 0
       }
 
-      function borderColor() {
-          if (hasNotification) return root.notificationColor
-          return root.accentColor
-      }
+      readonly property color borderColor: hasNotification ? root.notificationColor : root.accentColor
 
       width: root.ringSize
       height: width
       radius: width / 2
       color: root.background
-      border.color: borderColor()
+      border.color: circle.borderColor
       border.width: root.ringBorderWidth
 
       Rectangle {
           anchors.centerIn: parent
-          width: dotSize()
+          width: circle.dotSize
           height: width
           radius: width / 2
-          color: dotColor()
+          color: circle.dotColor
       }
     }
 
