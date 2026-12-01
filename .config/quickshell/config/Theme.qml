@@ -29,10 +29,45 @@ QtObject {
     // -------------------
     // ---- OVERRIDES ----
     // -------------------
-    // Per-component exceptions to the globals above and the palette below. Keys
-    // match each component's properties (fontFamily, fontSize, fontWeight,
-    // iconSize, textColor, background, ...); anything not listed falls back to
-    // the component's default from this Theme.
+    // Per-component exceptions to the globals above and the palette below.
+    // Every component reads fontFamily, fontSize and fontWeight through
+    // common/BarText (and BarIcon); iconSize applies wherever a BarIcon or a
+    // tray image is sized. Keys not listed for a component are ignored, and any
+    // omitted key falls back to the default shown here.
+    //
+    //   bluetooth         iconSize, onColor=foreground, connectedColor=blue,
+    //                     offColor=gray, blockedColor=red
+    //   wifi              iconSize, connectedColor=foreground,
+    //                     disconnectedColor=red, offColor=gray
+    //   cpuTemp           iconSize, normalColor=foreground, warmColor=yellow,
+    //                     criticalColor=red
+    //   battery           iconSize, normalColor=foreground, chargingColor=green,
+    //                     lowColor=red, criticalColor=red_dark
+    //   microphone        iconSize, activeColor=foreground, mutedColor=red,
+    //                     unavailableColor=gray
+    //   notifications     iconSize, normalColor=foreground, unreadColor=yellow,
+    //                     dndColor=gray, panelOpenColor=blue,
+    //                     unavailableColor=gray
+    //   dateTime          textColor=foreground, iconColor=foreground,
+    //                     openColor=blue, calendarBackground=background,
+    //                     calendarBorderColor=foreground,
+    //                     calendarHeaderColor=foreground,
+    //                     calendarWeekdayColor=blue, calendarDayColor=foreground,
+    //                     calendarOtherMonthColor=gray,
+    //                     calendarTodayBackground=blue,
+    //                     calendarTodayColor=background,
+    //                     calendarHoverBackground=background_alt
+    //   workspaces        iconSize, background=transparent,
+    //                     accentColor=foreground, notificationColor=green
+    //   workspaceWindows  iconSize, focusedUnderlineColor=blue,
+    //                     emptyTextColor=foreground
+    //   systemTray        iconSize
+    //   osd               iconSize, background=background, borderColor=foreground,
+    //                     trackColor=gray, fillColor=blue, textColor=foreground
+    //
+    // Components with a hover tooltip (systemTray, wifi, workspaceWindows) also
+    // read tooltipBackground=background, tooltipBorderColor=foreground and
+    // tooltipTextColor=foreground.
     readonly property var overrides: ({
         osd: { iconSize: theme.scaled(20) },              // BrightnessOSD + VolumeOSD icon
         workspaceWindows: { iconSize: theme.scaled(20) }, // app icons in the bar
