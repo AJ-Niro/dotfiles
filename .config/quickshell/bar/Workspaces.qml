@@ -35,65 +35,65 @@ Item {
     implicitHeight: row.implicitHeight
 
     component WorkspaceCircle: Rectangle {
-      id: circle
-      property int wsIndex
+        id: circle
+        property int wsIndex
 
-      property bool isActive: Hyprland.focusedWorkspace?.id === (wsIndex + 1)
-      property var windowsInWs: Hyprland.toplevels.values.filter(
-          t => t.workspace && t.workspace.id === wsIndex + 1
-      )
-      property bool hasWindows: windowsInWs.length > 0
-      property bool hasNotification: windowsInWs.some(t => t.urgent === true)
+        property bool isActive: Hyprland.focusedWorkspace?.id === (wsIndex + 1)
+        property var windowsInWs: Hyprland.toplevels.values.filter(
+            t => t.workspace && t.workspace.id === wsIndex + 1
+        )
+        property bool hasWindows: windowsInWs.length > 0
+        property bool hasNotification: windowsInWs.some(t => t.urgent === true)
 
-      readonly property color dotColor: {
-          if (hasNotification) return root.notificationColor
-          if (isActive || hasWindows) return root.accentColor
-          return root.background
-      }
+        readonly property color dotColor: {
+            if (hasNotification) return root.notificationColor
+            if (isActive || hasWindows) return root.accentColor
+            return root.background
+        }
 
-      readonly property int dotSize: {
-          if (isActive) return root.activeDotSize
-          if (hasWindows) return root.hasWindowsDotSize
-          return 0
-      }
+        readonly property int dotSize: {
+            if (isActive) return root.activeDotSize
+            if (hasWindows) return root.hasWindowsDotSize
+            return 0
+        }
 
-      readonly property color borderColor: hasNotification ? root.notificationColor : root.accentColor
+        readonly property color borderColor: hasNotification ? root.notificationColor : root.accentColor
 
-      width: root.ringSize
-      height: width
-      radius: width / 2
-      color: root.background
-      border.color: circle.borderColor
-      border.width: root.ringBorderWidth
+        width: root.ringSize
+        height: width
+        radius: width / 2
+        color: root.background
+        border.color: circle.borderColor
+        border.width: root.ringBorderWidth
 
-      Rectangle {
-          anchors.centerIn: parent
-          width: circle.dotSize
-          height: width
-          radius: width / 2
-          color: circle.dotColor
-      }
+        Rectangle {
+            anchors.centerIn: parent
+            width: circle.dotSize
+            height: width
+            radius: width / 2
+            color: circle.dotColor
+        }
     }
 
     RowLayout {
-      id: row
-      anchors.fill: parent
-      spacing: root.itemSpacing
+        id: row
+        anchors.fill: parent
+        spacing: root.itemSpacing
 
-      Repeater {
-        model: root.firstGroupCount
-        delegate: WorkspaceCircle { wsIndex: index }
-      }
+        Repeater {
+            model: root.firstGroupCount
+            delegate: WorkspaceCircle { wsIndex: index }
+        }
 
-      BarIcon {
-        overrides: root.themeOverrides
-        text: root.separatorIcon
-        color: root.accentColor 
-      }
+        BarIcon {
+            overrides: root.themeOverrides
+            text: root.separatorIcon
+            color: root.accentColor
+        }
 
-      Repeater {
-        model: root.secondGroupCount
-        delegate: WorkspaceCircle { wsIndex: index + root.firstGroupCount }
-      }
+        Repeater {
+            model: root.secondGroupCount
+            delegate: WorkspaceCircle { wsIndex: index + root.firstGroupCount }
+        }
     }
 }

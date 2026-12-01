@@ -3,7 +3,7 @@ import "./bar"
 import "./osd"
 
 Scope {
-  Bar {}
-  BrightnessOSD {}
-  VolumeOSD {}
+    Bar {}
+    BrightnessOSD {}
+    VolumeOSD {}
 }
