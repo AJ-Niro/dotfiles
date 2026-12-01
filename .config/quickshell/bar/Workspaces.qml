@@ -34,16 +34,27 @@ Item {
     implicitWidth: row.implicitWidth
     implicitHeight: row.implicitHeight
 
+    // workspaceId -> windows[], built once instead of one pass per circle
+    readonly property var windowsByWorkspace: {
+        const map = {}
+        for (const toplevel of Hyprland.toplevels.values) {
+            const workspaceId = toplevel.workspace?.id
+            if (workspaceId === undefined) continue
+            if (!map[workspaceId]) map[workspaceId] = []
+            map[workspaceId].push(toplevel)
+        }
+        return map
+    }
+
     component WorkspaceCircle: Rectangle {
         id: circle
-        property int wsIndex
+        required property int index
+        required property int wsIndex
+        required property var windowsInWs
 
-        property bool isActive: Hyprland.focusedWorkspace?.id === (wsIndex + 1)
-        property var windowsInWs: Hyprland.toplevels.values.filter(
-            t => t.workspace && t.workspace.id === wsIndex + 1
-        )
-        property bool hasWindows: windowsInWs.length > 0
-        property bool hasNotification: windowsInWs.some(t => t.urgent === true)
+        readonly property bool isActive: Hyprland.focusedWorkspace?.id === (wsIndex + 1)
+        readonly property bool hasWindows: windowsInWs.length > 0
+        readonly property bool hasNotification: windowsInWs.some(t => t.urgent === true)
 
         readonly property color dotColor: {
             if (hasNotification) return root.notificationColor
@@ -82,7 +93,10 @@ Item {
 
         Repeater {
             model: root.firstGroupCount
-            delegate: WorkspaceCircle { wsIndex: index }
+            delegate: WorkspaceCircle {
+                wsIndex: index
+                windowsInWs: root.windowsByWorkspace[index + 1] ?? []
+            }
         }
 
         BarIcon {
@@ -93,7 +107,10 @@ Item {
 
         Repeater {
             model: root.secondGroupCount
-            delegate: WorkspaceCircle { wsIndex: index + root.firstGroupCount }
+            delegate: WorkspaceCircle {
+                wsIndex: index + root.firstGroupCount
+                windowsInWs: root.windowsByWorkspace[wsIndex + 1] ?? []
+            }
         }
     }
 }
