@@ -71,7 +71,9 @@ Item {
                     root.dnd = state.dnd
                     root.panelOpen = state.visible
                     root.available = true
-                } catch (e) {}
+                } catch (e) {
+                    console.warn("Notifications:", e)
+                }
             }
         }
         onRunningChanged: if (!running) root.available = false
