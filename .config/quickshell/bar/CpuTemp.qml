@@ -23,6 +23,7 @@ Item {
     property string clickCommand: Config.cpuTemp.clickCommand
     property int spacingAmount: Config.cpuTemp.spacingAmount
 
+    property string sensorPath: ""
     property int temperature: -1 // °C, -1 until the first read / no sensor
 
     implicitWidth: row.implicitWidth
@@ -46,27 +47,37 @@ Item {
     })
     readonly property var style: statusStyles[status]
 
-    // Looks the sensor up by name on every read, hwmonN numbering isn't stable across boots
+    // Resolves the sensor path once on startup, in Config preference order.
+    // hwmonN numbering isn't stable across boots, so the name has to be read.
     Process {
-        id: reader
+        id: sensorLookup
+        running: true
         command: ["sh", "-c",
-            "for h in /sys/class/hwmon/hwmon*; do " +
-            "case \" $* \" in *\" $(cat \"$h/name\") \"*) cat \"$h/temp1_input\"; exit;; esac; " +
-            "done", "sh"].concat(root.sensorNames)
+            "for name in \"$@\"; do " +
+            "for hwmon in /sys/class/hwmon/hwmon*; do " +
+            "read -r current < \"$hwmon/name\" || continue; " +
+            "if [ \"$current\" = \"$name\" ]; then " +
+            "printf '%s\\n' \"$hwmon/temp1_input\"; exit; fi; " +
+            "done; done", "sh"].concat(root.sensorNames)
         stdout: StdioCollector {
-            onStreamFinished: {
-                const milli = parseInt(text)
-                root.temperature = isNaN(milli) ? -1 : Math.round(milli / 1000)
-            }
+            onStreamFinished: root.sensorPath = text.trim()
+        }
+    }
+
+    FileView {
+        id: temperatureFile
+        path: root.sensorPath
+        onLoaded: {
+            const milli = parseInt(text())
+            root.temperature = isNaN(milli) ? -1 : Math.round(milli / 1000)
         }
     }
 
     Timer {
         interval: root.interval
-        running: true
+        running: root.sensorPath !== ""
         repeat: true
-        triggeredOnStart: true
-        onTriggered: reader.running = true
+        onTriggered: temperatureFile.reload()
     }
 
     RowLayout {
