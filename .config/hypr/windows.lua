@@ -51,6 +51,23 @@ hl.window_rule({
 	float = true,
 })
 
+-- Floating window
+hl.window_rule({
+	name = "pip-floating-corner",
+	match = {
+		-- Matches browser PiP windows such as "Picture-in-Picture" or "Picture in picture"
+		title = "^(?i)picture.?in.?picture$",
+	},
+	float = true,
+	pin = true,
+	size = { "480", "270" },
+	move = { "monitor_w-window_w-20", "monitor_h-window_h-20" },
+	focus_on_activate = false,
+	no_follow_mouse = true,
+	no_initial_focus = true,
+	suppress_event = "maximize fullscreen",
+})
+
 -- -- Flameshot: overlay must cover the screen without animation or tiling
 -- hl.window_rule({
 -- 	name = "flameshot-overlay",
